@@ -9,11 +9,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Windows.SDK.Win32Metadata" Version="71.0.37-preview" />
+    <PackageReference Include="Microsoft.Windows.SDK.Win32Metadata" Version="71.0.45-preview" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include="@(ProjectionMetadataWinmd)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(WindowsD3D12BaselineMetadataPath)">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

@@ -13608,24 +13608,6 @@ pub const D2D1_VERTEX_RANGE = extern struct {
 pub const D3D_OMAC = extern struct {
     Omac: [16]u8,
 };
-pub const D3D_SHADER_CACHE_APPLICATION_DESC = extern struct {
-    pExeFilename: PWSTR,
-    pName: PWSTR,
-    Version: D3D_VERSION_NUMBER,
-    pEngineName: PWSTR,
-    EngineVersion: D3D_VERSION_NUMBER,
-};
-pub const D3D_SHADER_CACHE_COMPILER_PROPERTIES = extern struct {
-    szAdapterFamily: [128]u16,
-    MinimumABISupportVersion: u64,
-    MaximumABISupportVersion: u64,
-    CompilerVersion: D3D_VERSION_NUMBER,
-    ApplicationProfileVersion: D3D_VERSION_NUMBER,
-};
-pub const D3D_SHADER_CACHE_PSDB_PROPERTIES = extern struct {
-    pAdapterFamily: PWSTR,
-    pPsdbPath: PWSTR,
-};
 pub const D3D_SHADER_DATA = extern struct {
     pBytecode: ?*anyopaque,
     BytecodeLength: usize,
@@ -13633,10 +13615,6 @@ pub const D3D_SHADER_DATA = extern struct {
 pub const D3D_SHADER_MACRO = extern struct {
     Name: PSTR,
     Definition: PSTR,
-};
-pub const D3D_VERSION_NUMBER = extern union {
-    Version: u64,
-    VersionParts: [4]u16,
 };
 pub const D3D10_BLEND_DESC = extern struct {
     AlphaToCoverageEnable: BOOL,
@@ -15578,16 +15556,6 @@ pub const D3D11_VIEWPORT = extern struct {
     MinDepth: f32,
     MaxDepth: f32,
 };
-pub const D3D12_ADAPTER_FAMILY = extern struct {
-    szAdapterFamily: [128]u16,
-};
-pub const D3D12_APPLICATION_DESC = extern struct {
-    pExeFilename: PWSTR,
-    pName: PWSTR,
-    Version: D3D12_VERSION_NUMBER,
-    pEngineName: PWSTR,
-    EngineVersion: D3D12_VERSION_NUMBER,
-};
 pub const D3D12_AUTO_BREADCRUMB_NODE = extern struct {
     pCommandListDebugNameA: [*c]u8,
     pCommandListDebugNameW: PWSTR,
@@ -15673,22 +15641,9 @@ pub const D3D12_BUFFER_SRV = extern struct {
     StructureByteStride: u32,
     Flags: i32,
 };
-pub const D3D12_BUFFER_SRV_BYTE_OFFSET = extern struct {
-    Offset: u64,
-    Size: u64,
-    StructureByteStride: u32,
-    Flags: i32,
-};
 pub const D3D12_BUFFER_UAV = extern struct {
     FirstElement: u64,
     NumElements: u32,
-    StructureByteStride: u32,
-    CounterOffsetInBytes: u64,
-    Flags: i32,
-};
-pub const D3D12_BUFFER_UAV_BYTE_OFFSET = extern struct {
-    Offset: u64,
-    Size: u64,
     StructureByteStride: u32,
     CounterOffsetInBytes: u64,
     Flags: i32,
@@ -15753,43 +15708,6 @@ pub const D3D12_COMMON_COMPUTE_NODE_OVERRIDES = extern struct {
     pShareInputOf: [*c]D3D12_NODE_ID,
     NumOutputOverrides: u32,
     pOutputOverrides: [*c]D3D12_NODE_OUTPUT_OVERRIDES,
-};
-pub const D3D12_COMPILER_CACHE_CONST_VALUE = extern struct {
-    pValue: ?*anyopaque,
-    ValueSize: u32,
-};
-pub const D3D12_COMPILER_CACHE_GROUP_KEY = extern struct {
-    pKey: ?*anyopaque,
-    KeySize: u32,
-};
-pub const D3D12_COMPILER_CACHE_TYPED_CONST_VALUE = extern struct {
-    Type: i32,
-    Value: D3D12_COMPILER_CACHE_CONST_VALUE,
-};
-pub const D3D12_COMPILER_CACHE_TYPED_VALUE = extern struct {
-    Type: i32,
-    Value: D3D12_COMPILER_CACHE_VALUE,
-};
-pub const D3D12_COMPILER_CACHE_VALUE = extern struct {
-    pValue: ?*anyopaque,
-    ValueSize: u32,
-};
-pub const D3D12_COMPILER_CACHE_VALUE_KEY = extern struct {
-    pKey: ?*anyopaque,
-    KeySize: u32,
-};
-pub const D3D12_COMPILER_DATABASE_PATH = extern struct {
-    Types: i32,
-    pPath: PWSTR,
-};
-pub const D3D12_COMPILER_EXISTING_COLLECTION_DESC = extern struct {
-    pExistingCollection: [*c]ID3D12CompilerStateObject,
-    NumExports: u32,
-    pExports: [*c]D3D12_EXPORT_DESC,
-};
-pub const D3D12_COMPILER_TARGET = extern struct {
-    AdapterFamilyIndex: u32,
-    ABIVersion: u64,
 };
 pub const D3D12_COMPUTE_PIPELINE_STATE_DESC = extern struct {
     pRootSignature: [*c]ID3D12RootSignature,
@@ -16029,12 +15947,6 @@ pub const D3D12_DXIL_SUBOBJECT_TO_EXPORTS_ASSOCIATION = extern struct {
     NumExports: u32,
     pExports: [*c]PWSTR,
 };
-pub const D3D12_EXISTING_COLLECTION_BY_KEY_DESC = extern struct {
-    pKey: ?*anyopaque,
-    KeySize: u32,
-    NumExports: u32,
-    pExports: [*c]D3D12_EXPORT_DESC,
-};
 pub const D3D12_EXISTING_COLLECTION_DESC = extern struct {
     pExistingCollection: [*c]ID3D12StateObject,
     NumExports: u32,
@@ -16060,11 +15972,6 @@ pub const D3D12_FEATURE_DATA_ARCHITECTURE1 = extern struct {
     UMA: BOOL,
     CacheCoherentUMA: BOOL,
     IsolatedMMU: BOOL,
-};
-pub const D3D12_FEATURE_DATA_BARRIER_LAYOUT = extern struct {
-    CommandListType: i32,
-    Layout: i32,
-    Supported: BOOL,
 };
 pub const D3D12_FEATURE_DATA_BYTECODE_BYPASS_HASH_SUPPORTED = extern struct {
     Supported: BOOL,
@@ -16169,12 +16076,6 @@ pub const D3D12_FEATURE_DATA_D3D12_OPTIONS21 = extern struct {
     SampleCmpGradientAndBiasSupported: BOOL,
     ExtendedCommandInfoSupported: BOOL,
 };
-pub const D3D12_FEATURE_DATA_D3D12_OPTIONS22 = extern struct {
-    ShaderExecutionReorderingActuallyReorders: BOOL,
-    CreateByteOffsetViewsSupported: BOOL,
-    Max1DDispatchSize: u32,
-    Max1DDispatchMeshSize: u32,
-};
 pub const D3D12_FEATURE_DATA_D3D12_OPTIONS3 = extern struct {
     CopyQueueTimestampQueriesSupported: BOOL,
     CastingFullyTypedFormatSupported: BOOL,
@@ -16241,9 +16142,6 @@ pub const D3D12_FEATURE_DATA_GPU_VIRTUAL_ADDRESS_SUPPORT = extern struct {
 };
 pub const D3D12_FEATURE_DATA_HARDWARE_COPY = extern struct {
     Supported: BOOL,
-};
-pub const D3D12_FEATURE_DATA_HARDWARE_SCHEDULING_QUEUE_GROUPINGS = extern struct {
-    ComputeQueuesPer3DQueue: u32,
 };
 pub const D3D12_FEATURE_DATA_MULTISAMPLE_QUALITY_LEVELS = extern struct {
     Format: i32,
@@ -17039,7 +16937,6 @@ pub const D3D12_PARAMETER_DESC = extern struct {
     FirstOutRegister: u32,
     FirstOutComponent: u32,
 };
-pub const D3D12_PFN_TRIM_NOTIFICATION_CALLBACK = ?*const fn (__MIDL____MIDL_itf_d3d12_0000_00640000: [*c]const D3D12_TRIM_NOTIFICATION) callconv(.winapi) void;
 pub const D3D12_PIPELINE_STATE_STREAM_DESC = extern struct {
     SizeInBytes: usize,
     pPipelineStateSubobjectStream: ?*anyopaque,
@@ -17266,11 +17163,6 @@ pub const D3D12_RAYTRACING_SERIALIZED_BLOCK = extern struct {
 pub const D3D12_RAYTRACING_SHADER_CONFIG = extern struct {
     MaxPayloadSizeInBytes: u32,
     MaxAttributeSizeInBytes: u32,
-};
-pub const D3D12_REGISTER_TRIM_NOTIFICATION = extern struct {
-    pfnCallback: D3D12_PFN_TRIM_NOTIFICATION_CALLBACK,
-    pContext: ?*anyopaque,
-    CallbackCookie: u32,
 };
 pub const D3D12_RENDER_PASS_BEGINNING_ACCESS = extern struct {
     Type: i32,
@@ -17664,7 +17556,6 @@ pub const D3D12_SHADER_RESOURCE_VIEW_DESC = extern struct {
         TextureCube: D3D12_TEXCUBE_SRV,
         TextureCubeArray: D3D12_TEXCUBE_ARRAY_SRV,
         RaytracingAccelerationStructure: D3D12_RAYTRACING_ACCELERATION_STRUCTURE_SRV,
-        BufferByteOffset: D3D12_BUFFER_SRV_BYTE_OFFSET,
     },
 };
 pub const D3D12_SHADER_TYPE_DESC = extern struct {
@@ -17977,11 +17868,6 @@ pub const D3D12_TILED_RESOURCE_COORDINATE = extern struct {
     Z: u32,
     Subresource: u32,
 };
-pub const D3D12_TRIM_NOTIFICATION = extern struct {
-    pContext: ?*anyopaque,
-    Flags: i32,
-    NumBytesToTrim: u64,
-};
 pub const D3D12_UNORDERED_ACCESS_VIEW_DESC = extern struct {
     Format: i32,
     ViewDimension: i32,
@@ -17994,7 +17880,6 @@ pub const D3D12_UNORDERED_ACCESS_VIEW_DESC = extern struct {
         Texture2DMS: D3D12_TEX2DMS_UAV,
         Texture2DMSArray: D3D12_TEX2DMS_ARRAY_UAV,
         Texture3D: D3D12_TEX3D_UAV,
-        BufferByteOffset: D3D12_BUFFER_UAV_BYTE_OFFSET,
     },
 };
 pub const D3D12_VERSION_NUMBER = extern union {
@@ -19103,13 +18988,7 @@ pub const D3D12_WRITEBUFFERIMMEDIATE_PARAMETER = extern struct {
     Dest: u64,
     Value: u32,
 };
-pub const D3D12ApplicationDescFunc = ?*const fn (pApplicationDesc: [*c]const D3D12_APPLICATION_DESC, pContext: ?*anyopaque) callconv(.winapi) void;
-pub const D3D12CompilerCacheSessionAllocationFunc = ?*const fn (SizeInBytes: usize, pContext: ?*anyopaque) callconv(.winapi) ?*anyopaque;
-pub const D3D12CompilerCacheSessionGroupValueKeysFunc = ?*const fn (pValueKey: [*c]const D3D12_COMPILER_CACHE_VALUE_KEY, pContext: ?*anyopaque) callconv(.winapi) void;
-pub const D3D12CompilerCacheSessionGroupValuesFunc = ?*const fn (ValueKeyIndex: u32, pTypedValue: [*c]const D3D12_COMPILER_CACHE_TYPED_CONST_VALUE, pContext: ?*anyopaque) callconv(.winapi) void;
 pub const D3D12MessageFunc = ?*const fn (Category: i32, Severity: i32, ID: i32, pDescription: PSTR, pContext: ?*anyopaque) callconv(.winapi) void;
-pub const D3D12PipelineStateFunc = ?*const fn (pKey: ?*const anyopaque, KeySize: u32, Version: u32, pDesc: [*c]const D3D12_PIPELINE_STATE_STREAM_DESC, pContext: ?*anyopaque) callconv(.winapi) void;
-pub const D3D12StateObjectFunc = ?*const fn (pKey: ?*const anyopaque, KeySize: u32, Version: u32, pDesc: [*c]const D3D12_STATE_OBJECT_DESC, pParentKey: ?*const anyopaque, ParentKeySize: u32, pContext: ?*anyopaque) callconv(.winapi) void;
 pub const D3D9ON12_ARGS = extern struct {
     Enable9On12: BOOL,
     pD3D12Device: [*c]IUnknown,
@@ -74220,8 +74099,6 @@ pub const PFN_D3D10_CREATE_DEVICE1 = ?*const fn ([*c]IDXGIAdapter, i32, HMODULE,
 pub const PFN_D3D11_CREATE_DEVICE = ?*const fn (param0: [*c]IDXGIAdapter, param1: i32, param2: HMODULE, param3: u32, param4: [*c]const i32, FeatureLevels: u32, param6: u32, param7: [*c][*c]ID3D11Device, param8: [*c]i32, param9: [*c][*c]ID3D11DeviceContext) callconv(.winapi) HRESULT;
 pub const PFN_D3D11_CREATE_DEVICE_AND_SWAP_CHAIN = ?*const fn (param0: [*c]IDXGIAdapter, param1: i32, param2: HMODULE, param3: u32, param4: [*c]const i32, FeatureLevels: u32, param6: u32, param7: [*c]const DXGI_SWAP_CHAIN_DESC, param8: [*c][*c]IDXGISwapChain, param9: [*c][*c]ID3D11Device, param10: [*c]i32, param11: [*c][*c]ID3D11DeviceContext) callconv(.winapi) HRESULT;
 pub const PFN_D3D11ON12_CREATE_DEVICE = ?*const fn (param0: [*c]IUnknown, param1: u32, param2: [*c]const i32, FeatureLevels: u32, param4: [*c][*c]IUnknown, NumQueues: u32, param6: u32, param7: [*c][*c]ID3D11Device, param8: [*c][*c]ID3D11DeviceContext, param9: [*c]i32) callconv(.winapi) HRESULT;
-pub const PFN_D3D12_COMPILER_CREATE_FACTORY = ?*const fn (pPluginCompilerDllPath: PWSTR, riid: [*c]const GUID, ppFactory: [*c]?*anyopaque) callconv(.winapi) HRESULT;
-pub const PFN_D3D12_COMPILER_SERIALIZE_VERSIONED_ROOT_SIGNATURE = ?*const fn (pRootSignature: [*c]const D3D12_VERSIONED_ROOT_SIGNATURE_DESC, ppBlob: [*c][*c]ID3DBlob, ppErrorBlob: [*c][*c]ID3DBlob) callconv(.winapi) HRESULT;
 pub const PFN_D3D12_CREATE_DEVICE = ?*const fn ([*c]IUnknown, i32, [*c]const GUID, [*c]?*anyopaque) callconv(.winapi) HRESULT;
 pub const PFN_D3D12_CREATE_ROOT_SIGNATURE_DESERIALIZER = ?*const fn (pSrcData: ?*const anyopaque, SrcDataSizeInBytes: usize, pRootSignatureDeserializerInterface: [*c]const GUID, ppRootSignatureDeserializer: [*c]?*anyopaque) callconv(.winapi) HRESULT;
 pub const PFN_D3D12_CREATE_VERSIONED_ROOT_SIGNATURE_DESERIALIZER = ?*const fn (pSrcData: ?*const anyopaque, SrcDataSizeInBytes: usize, pRootSignatureDeserializerInterface: [*c]const GUID, ppRootSignatureDeserializer: [*c]?*anyopaque) callconv(.winapi) HRESULT;
@@ -209516,27 +209393,6 @@ pub const ID3D11View = extern struct {
         return self.lpVtbl.GetResource(self, ppResource);
     }
 };
-pub const ID3D12ApplicationIdentity = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3D12ApplicationIdentity, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3D12ApplicationIdentity) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3D12ApplicationIdentity) callconv(.winapi) u32,
-        SetApplicationIdentity: *const fn (self: *ID3D12ApplicationIdentity, pDesc: [*c]const D3D12_APPLICATION_DESC, AppId: [*c]const GUID) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3D12ApplicationIdentity, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3D12ApplicationIdentity) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3D12ApplicationIdentity) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn SetApplicationIdentity(self: *ID3D12ApplicationIdentity, pDesc: [*c]const D3D12_APPLICATION_DESC, AppId: [*c]const GUID) HRESULT {
-        return self.lpVtbl.SetApplicationIdentity(self, pDesc, AppId);
-    }
-};
 pub const ID3D12CommandAllocator = extern struct {
     lpVtbl: *const Vtbl,
     pub const Vtbl = extern struct {
@@ -209702,105 +209558,6 @@ pub const ID3D12CommandQueue = extern struct {
         return result;
     }
 };
-pub const ID3D12CommandQueue1 = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3D12CommandQueue1, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3D12CommandQueue1) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3D12CommandQueue1) callconv(.winapi) u32,
-        GetPrivateData: *const fn (self: *ID3D12CommandQueue1, guid: [*c]const GUID, pDataSize: [*c]u32, pData: ?*anyopaque) callconv(.winapi) HRESULT,
-        SetPrivateData: *const fn (self: *ID3D12CommandQueue1, guid: [*c]const GUID, DataSize: u32, pData: ?*const anyopaque) callconv(.winapi) HRESULT,
-        SetPrivateDataInterface: *const fn (self: *ID3D12CommandQueue1, guid: [*c]const GUID, pData: [*c]const IUnknown) callconv(.winapi) HRESULT,
-        SetName: *const fn (self: *ID3D12CommandQueue1, Name: PWSTR) callconv(.winapi) HRESULT,
-        GetDevice: *const fn (self: *ID3D12CommandQueue1, riid: [*c]const GUID, ppvDevice: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        UpdateTileMappings: *const fn (self: *ID3D12CommandQueue1, pResource: [*c]ID3D12Resource, NumResourceRegions: u32, pResourceRegionStartCoordinates: [*c]const D3D12_TILED_RESOURCE_COORDINATE, pResourceRegionSizes: [*c]const D3D12_TILE_REGION_SIZE, pHeap: [*c]ID3D12Heap, NumRanges: u32, pRangeFlags: [*c]const i32, pHeapRangeStartOffsets: [*c]const u32, pRangeTileCounts: [*c]const u32, Flags: i32) callconv(.winapi) void,
-        CopyTileMappings: *const fn (self: *ID3D12CommandQueue1, pDstResource: [*c]ID3D12Resource, pDstRegionStartCoordinate: [*c]const D3D12_TILED_RESOURCE_COORDINATE, pSrcResource: [*c]ID3D12Resource, pSrcRegionStartCoordinate: [*c]const D3D12_TILED_RESOURCE_COORDINATE, pRegionSize: [*c]const D3D12_TILE_REGION_SIZE, Flags: i32) callconv(.winapi) void,
-        ExecuteCommandLists: *const fn (self: *ID3D12CommandQueue1, NumCommandLists: u32, ppCommandLists: [*c][*c]ID3D12CommandList) callconv(.winapi) void,
-        SetMarker: *const fn (self: *ID3D12CommandQueue1, Metadata: u32, pData: ?*const anyopaque, Size_: u32) callconv(.winapi) void,
-        BeginEvent: *const fn (self: *ID3D12CommandQueue1, Metadata: u32, pData: ?*const anyopaque, Size_: u32) callconv(.winapi) void,
-        EndEvent: *const fn (self: *ID3D12CommandQueue1) callconv(.winapi) void,
-        Signal: *const fn (self: *ID3D12CommandQueue1, pFence: [*c]ID3D12Fence, Value: u64) callconv(.winapi) HRESULT,
-        Wait: *const fn (self: *ID3D12CommandQueue1, pFence: [*c]ID3D12Fence, Value: u64) callconv(.winapi) HRESULT,
-        GetTimestampFrequency: *const fn (self: *ID3D12CommandQueue1, pFrequency: [*c]u64) callconv(.winapi) HRESULT,
-        GetClockCalibration: *const fn (self: *ID3D12CommandQueue1, pGpuTimestamp: [*c]u64, pCpuTimestamp: [*c]u64) callconv(.winapi) HRESULT,
-        GetDesc: *const fn (self: *ID3D12CommandQueue1, result: *D3D12_COMMAND_QUEUE_DESC) callconv(.winapi) void,
-        SetProcessPriority: *const fn (self: *ID3D12CommandQueue1, Priority: i32) callconv(.winapi) HRESULT,
-        GetProcessPriority: *const fn (self: *ID3D12CommandQueue1, pOutValue: [*c]i32) callconv(.winapi) HRESULT,
-        SetGlobalPriority: *const fn (self: *ID3D12CommandQueue1, Priority: i32) callconv(.winapi) HRESULT,
-        GetGlobalPriority: *const fn (self: *ID3D12CommandQueue1, pOutValue: [*c]i32) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3D12CommandQueue1, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3D12CommandQueue1) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3D12CommandQueue1) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn GetPrivateData(self: *ID3D12CommandQueue1, guid: [*c]const GUID, pDataSize: [*c]u32, pData: ?*anyopaque) HRESULT {
-        return self.lpVtbl.GetPrivateData(self, guid, pDataSize, pData);
-    }
-    pub fn SetPrivateData(self: *ID3D12CommandQueue1, guid: [*c]const GUID, DataSize: u32, pData: ?*const anyopaque) HRESULT {
-        return self.lpVtbl.SetPrivateData(self, guid, DataSize, pData);
-    }
-    pub fn SetPrivateDataInterface(self: *ID3D12CommandQueue1, guid: [*c]const GUID, pData: [*c]const IUnknown) HRESULT {
-        return self.lpVtbl.SetPrivateDataInterface(self, guid, pData);
-    }
-    pub fn SetName(self: *ID3D12CommandQueue1, Name: PWSTR) HRESULT {
-        return self.lpVtbl.SetName(self, Name);
-    }
-    pub fn GetDevice(self: *ID3D12CommandQueue1, riid: [*c]const GUID, ppvDevice: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.GetDevice(self, riid, ppvDevice);
-    }
-    pub fn UpdateTileMappings(self: *ID3D12CommandQueue1, pResource: [*c]ID3D12Resource, NumResourceRegions: u32, pResourceRegionStartCoordinates: [*c]const D3D12_TILED_RESOURCE_COORDINATE, pResourceRegionSizes: [*c]const D3D12_TILE_REGION_SIZE, pHeap: [*c]ID3D12Heap, NumRanges: u32, pRangeFlags: [*c]const i32, pHeapRangeStartOffsets: [*c]const u32, pRangeTileCounts: [*c]const u32, Flags: i32) void {
-        return self.lpVtbl.UpdateTileMappings(self, pResource, NumResourceRegions, pResourceRegionStartCoordinates, pResourceRegionSizes, pHeap, NumRanges, pRangeFlags, pHeapRangeStartOffsets, pRangeTileCounts, Flags);
-    }
-    pub fn CopyTileMappings(self: *ID3D12CommandQueue1, pDstResource: [*c]ID3D12Resource, pDstRegionStartCoordinate: [*c]const D3D12_TILED_RESOURCE_COORDINATE, pSrcResource: [*c]ID3D12Resource, pSrcRegionStartCoordinate: [*c]const D3D12_TILED_RESOURCE_COORDINATE, pRegionSize: [*c]const D3D12_TILE_REGION_SIZE, Flags: i32) void {
-        return self.lpVtbl.CopyTileMappings(self, pDstResource, pDstRegionStartCoordinate, pSrcResource, pSrcRegionStartCoordinate, pRegionSize, Flags);
-    }
-    pub fn ExecuteCommandLists(self: *ID3D12CommandQueue1, NumCommandLists: u32, ppCommandLists: [*c][*c]ID3D12CommandList) void {
-        return self.lpVtbl.ExecuteCommandLists(self, NumCommandLists, ppCommandLists);
-    }
-    pub fn SetMarker(self: *ID3D12CommandQueue1, Metadata: u32, pData: ?*const anyopaque, Size_: u32) void {
-        return self.lpVtbl.SetMarker(self, Metadata, pData, Size_);
-    }
-    pub fn BeginEvent(self: *ID3D12CommandQueue1, Metadata: u32, pData: ?*const anyopaque, Size_: u32) void {
-        return self.lpVtbl.BeginEvent(self, Metadata, pData, Size_);
-    }
-    pub fn EndEvent(self: *ID3D12CommandQueue1) void {
-        return self.lpVtbl.EndEvent(self);
-    }
-    pub fn Signal(self: *ID3D12CommandQueue1, pFence: [*c]ID3D12Fence, Value: u64) HRESULT {
-        return self.lpVtbl.Signal(self, pFence, Value);
-    }
-    pub fn Wait(self: *ID3D12CommandQueue1, pFence: [*c]ID3D12Fence, Value: u64) HRESULT {
-        return self.lpVtbl.Wait(self, pFence, Value);
-    }
-    pub fn GetTimestampFrequency(self: *ID3D12CommandQueue1, pFrequency: [*c]u64) HRESULT {
-        return self.lpVtbl.GetTimestampFrequency(self, pFrequency);
-    }
-    pub fn GetClockCalibration(self: *ID3D12CommandQueue1, pGpuTimestamp: [*c]u64, pCpuTimestamp: [*c]u64) HRESULT {
-        return self.lpVtbl.GetClockCalibration(self, pGpuTimestamp, pCpuTimestamp);
-    }
-    pub fn GetDesc(self: *ID3D12CommandQueue1) D3D12_COMMAND_QUEUE_DESC {
-        var result: D3D12_COMMAND_QUEUE_DESC = undefined;
-        self.lpVtbl.GetDesc(self, &result);
-        return result;
-    }
-    pub fn SetProcessPriority(self: *ID3D12CommandQueue1, Priority: i32) HRESULT {
-        return self.lpVtbl.SetProcessPriority(self, Priority);
-    }
-    pub fn GetProcessPriority(self: *ID3D12CommandQueue1, pOutValue: [*c]i32) HRESULT {
-        return self.lpVtbl.GetProcessPriority(self, pOutValue);
-    }
-    pub fn SetGlobalPriority(self: *ID3D12CommandQueue1, Priority: i32) HRESULT {
-        return self.lpVtbl.SetGlobalPriority(self, Priority);
-    }
-    pub fn GetGlobalPriority(self: *ID3D12CommandQueue1, pOutValue: [*c]i32) HRESULT {
-        return self.lpVtbl.GetGlobalPriority(self, pOutValue);
-    }
-};
 pub const ID3D12CommandSignature = extern struct {
     lpVtbl: *const Vtbl,
     pub const Vtbl = extern struct {
@@ -209836,185 +209593,6 @@ pub const ID3D12CommandSignature = extern struct {
     }
     pub fn GetDevice(self: *ID3D12CommandSignature, riid: [*c]const GUID, ppvDevice: [*c]?*anyopaque) HRESULT {
         return self.lpVtbl.GetDevice(self, riid, ppvDevice);
-    }
-};
-pub const ID3D12Compiler = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3D12Compiler, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3D12Compiler) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3D12Compiler) callconv(.winapi) u32,
-        GetFactory: *const fn (self: *ID3D12Compiler, riid: [*c]const GUID, ppCompilerFactory: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CompilePipelineState: *const fn (self: *ID3D12Compiler, pGroupKey: [*c]const D3D12_COMPILER_CACHE_GROUP_KEY, GroupVersion: u32, pDesc: [*c]const D3D12_PIPELINE_STATE_STREAM_DESC) callconv(.winapi) HRESULT,
-        CompileStateObject: *const fn (self: *ID3D12Compiler, pGroupKey: [*c]const D3D12_COMPILER_CACHE_GROUP_KEY, GroupVersion: u32, pDesc: [*c]const D3D12_STATE_OBJECT_DESC, riid: [*c]const GUID, ppCompilerStateObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CompileAddToStateObject: *const fn (self: *ID3D12Compiler, pGroupKey: [*c]const D3D12_COMPILER_CACHE_GROUP_KEY, GroupVersion: u32, pAddition: [*c]const D3D12_STATE_OBJECT_DESC, pCompilerStateObjectToGrowFrom: [*c]ID3D12CompilerStateObject, riid: [*c]const GUID, ppNewCompilerStateObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        GetCacheSession: *const fn (self: *ID3D12Compiler, riid: [*c]const GUID, ppCompilerCacheSession: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3D12Compiler, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3D12Compiler) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3D12Compiler) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn GetFactory(self: *ID3D12Compiler, riid: [*c]const GUID, ppCompilerFactory: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.GetFactory(self, riid, ppCompilerFactory);
-    }
-    pub fn CompilePipelineState(self: *ID3D12Compiler, pGroupKey: [*c]const D3D12_COMPILER_CACHE_GROUP_KEY, GroupVersion: u32, pDesc: [*c]const D3D12_PIPELINE_STATE_STREAM_DESC) HRESULT {
-        return self.lpVtbl.CompilePipelineState(self, pGroupKey, GroupVersion, pDesc);
-    }
-    pub fn CompileStateObject(self: *ID3D12Compiler, pGroupKey: [*c]const D3D12_COMPILER_CACHE_GROUP_KEY, GroupVersion: u32, pDesc: [*c]const D3D12_STATE_OBJECT_DESC, riid: [*c]const GUID, ppCompilerStateObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CompileStateObject(self, pGroupKey, GroupVersion, pDesc, riid, ppCompilerStateObject);
-    }
-    pub fn CompileAddToStateObject(self: *ID3D12Compiler, pGroupKey: [*c]const D3D12_COMPILER_CACHE_GROUP_KEY, GroupVersion: u32, pAddition: [*c]const D3D12_STATE_OBJECT_DESC, pCompilerStateObjectToGrowFrom: [*c]ID3D12CompilerStateObject, riid: [*c]const GUID, ppNewCompilerStateObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CompileAddToStateObject(self, pGroupKey, GroupVersion, pAddition, pCompilerStateObjectToGrowFrom, riid, ppNewCompilerStateObject);
-    }
-    pub fn GetCacheSession(self: *ID3D12Compiler, riid: [*c]const GUID, ppCompilerCacheSession: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.GetCacheSession(self, riid, ppCompilerCacheSession);
-    }
-};
-pub const ID3D12CompilerCacheSession = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3D12CompilerCacheSession, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3D12CompilerCacheSession) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3D12CompilerCacheSession) callconv(.winapi) u32,
-        GetFactory: *const fn (self: *ID3D12CompilerCacheSession, riid: [*c]const GUID, ppCompilerFactory: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        FindGroup: *const fn (self: *ID3D12CompilerCacheSession, pGroupKey: [*c]const D3D12_COMPILER_CACHE_GROUP_KEY, pGroupVersion: [*c]u32) callconv(.winapi) HRESULT,
-        FindGroupValueKeys: *const fn (self: *ID3D12CompilerCacheSession, pGroupKey: [*c]const D3D12_COMPILER_CACHE_GROUP_KEY, pExpectedGroupVersion: [*c]const u32, CallbackFunc: D3D12CompilerCacheSessionGroupValueKeysFunc, pContext: ?*anyopaque) callconv(.winapi) HRESULT,
-        FindGroupValues: *const fn (self: *ID3D12CompilerCacheSession, pGroupKey: [*c]const D3D12_COMPILER_CACHE_GROUP_KEY, pExpectedGroupVersion: [*c]const u32, ValueTypeFlags: i32, CallbackFunc: D3D12CompilerCacheSessionGroupValuesFunc, pContext: ?*anyopaque) callconv(.winapi) HRESULT,
-        FindValue: *const fn (self: *ID3D12CompilerCacheSession, pValueKey: [*c]const D3D12_COMPILER_CACHE_VALUE_KEY, pTypedValues: [*c]D3D12_COMPILER_CACHE_TYPED_VALUE, NumTypedValues: u32, pCallbackFunc: D3D12CompilerCacheSessionAllocationFunc, pContext: ?*anyopaque) callconv(.winapi) HRESULT,
-        GetApplicationDesc: *const fn (self: *ID3D12CompilerCacheSession) callconv(.winapi) [*c]D3D12_APPLICATION_DESC,
-        GetCompilerTarget: *const fn (self: *ID3D12CompilerCacheSession, result: *D3D12_COMPILER_TARGET) callconv(.winapi) void,
-        GetValueTypes: *const fn (self: *ID3D12CompilerCacheSession) callconv(.winapi) i32,
-        StoreGroupValueKeys: *const fn (self: *ID3D12CompilerCacheSession, pGroupKey: [*c]const D3D12_COMPILER_CACHE_GROUP_KEY, GroupVersion: u32, pValueKeys: [*c]const D3D12_COMPILER_CACHE_VALUE_KEY, NumValueKeys: u32) callconv(.winapi) HRESULT,
-        StoreValue: *const fn (self: *ID3D12CompilerCacheSession, pValueKey: [*c]const D3D12_COMPILER_CACHE_VALUE_KEY, pTypedValues: [*c]const D3D12_COMPILER_CACHE_TYPED_CONST_VALUE, NumTypedValues: u32) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3D12CompilerCacheSession, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3D12CompilerCacheSession) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3D12CompilerCacheSession) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn GetFactory(self: *ID3D12CompilerCacheSession, riid: [*c]const GUID, ppCompilerFactory: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.GetFactory(self, riid, ppCompilerFactory);
-    }
-    pub fn FindGroup(self: *ID3D12CompilerCacheSession, pGroupKey: [*c]const D3D12_COMPILER_CACHE_GROUP_KEY, pGroupVersion: [*c]u32) HRESULT {
-        return self.lpVtbl.FindGroup(self, pGroupKey, pGroupVersion);
-    }
-    pub fn FindGroupValueKeys(self: *ID3D12CompilerCacheSession, pGroupKey: [*c]const D3D12_COMPILER_CACHE_GROUP_KEY, pExpectedGroupVersion: [*c]const u32, CallbackFunc: D3D12CompilerCacheSessionGroupValueKeysFunc, pContext: ?*anyopaque) HRESULT {
-        return self.lpVtbl.FindGroupValueKeys(self, pGroupKey, pExpectedGroupVersion, CallbackFunc, pContext);
-    }
-    pub fn FindGroupValues(self: *ID3D12CompilerCacheSession, pGroupKey: [*c]const D3D12_COMPILER_CACHE_GROUP_KEY, pExpectedGroupVersion: [*c]const u32, ValueTypeFlags: i32, CallbackFunc: D3D12CompilerCacheSessionGroupValuesFunc, pContext: ?*anyopaque) HRESULT {
-        return self.lpVtbl.FindGroupValues(self, pGroupKey, pExpectedGroupVersion, ValueTypeFlags, CallbackFunc, pContext);
-    }
-    pub fn FindValue(self: *ID3D12CompilerCacheSession, pValueKey: [*c]const D3D12_COMPILER_CACHE_VALUE_KEY, pTypedValues: [*c]D3D12_COMPILER_CACHE_TYPED_VALUE, NumTypedValues: u32, pCallbackFunc: D3D12CompilerCacheSessionAllocationFunc, pContext: ?*anyopaque) HRESULT {
-        return self.lpVtbl.FindValue(self, pValueKey, pTypedValues, NumTypedValues, pCallbackFunc, pContext);
-    }
-    pub fn GetApplicationDesc(self: *ID3D12CompilerCacheSession) [*c]D3D12_APPLICATION_DESC {
-        return self.lpVtbl.GetApplicationDesc(self);
-    }
-    pub fn GetCompilerTarget(self: *ID3D12CompilerCacheSession) D3D12_COMPILER_TARGET {
-        var result: D3D12_COMPILER_TARGET = undefined;
-        self.lpVtbl.GetCompilerTarget(self, &result);
-        return result;
-    }
-    pub fn GetValueTypes(self: *ID3D12CompilerCacheSession) i32 {
-        return self.lpVtbl.GetValueTypes(self);
-    }
-    pub fn StoreGroupValueKeys(self: *ID3D12CompilerCacheSession, pGroupKey: [*c]const D3D12_COMPILER_CACHE_GROUP_KEY, GroupVersion: u32, pValueKeys: [*c]const D3D12_COMPILER_CACHE_VALUE_KEY, NumValueKeys: u32) HRESULT {
-        return self.lpVtbl.StoreGroupValueKeys(self, pGroupKey, GroupVersion, pValueKeys, NumValueKeys);
-    }
-    pub fn StoreValue(self: *ID3D12CompilerCacheSession, pValueKey: [*c]const D3D12_COMPILER_CACHE_VALUE_KEY, pTypedValues: [*c]const D3D12_COMPILER_CACHE_TYPED_CONST_VALUE, NumTypedValues: u32) HRESULT {
-        return self.lpVtbl.StoreValue(self, pValueKey, pTypedValues, NumTypedValues);
-    }
-};
-pub const ID3D12CompilerFactory = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3D12CompilerFactory, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3D12CompilerFactory) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3D12CompilerFactory) callconv(.winapi) u32,
-        EnumerateAdapterFamilies: *const fn (self: *ID3D12CompilerFactory, AdapterFamilyIndex: u32, pAdapterFamily: [*c]D3D12_ADAPTER_FAMILY) callconv(.winapi) HRESULT,
-        EnumerateAdapterFamilyABIVersions: *const fn (self: *ID3D12CompilerFactory, AdapterFamilyIndex: u32, pNumABIVersions: [*c]u32, pABIVersions: [*c]u64) callconv(.winapi) HRESULT,
-        EnumerateAdapterFamilyCompilerVersion: *const fn (self: *ID3D12CompilerFactory, AdapterFamilyIndex: u32, pCompilerVersion: [*c]D3D12_VERSION_NUMBER) callconv(.winapi) HRESULT,
-        GetApplicationProfileVersion: *const fn (self: *ID3D12CompilerFactory, pTarget: [*c]const D3D12_COMPILER_TARGET, pApplicationDesc: [*c]const D3D12_APPLICATION_DESC, pApplicationProfileVersion: [*c]D3D12_VERSION_NUMBER) callconv(.winapi) HRESULT,
-        CreateCompilerCacheSession: *const fn (self: *ID3D12CompilerFactory, pPaths: [*c]const D3D12_COMPILER_DATABASE_PATH, NumPaths: u32, pTarget: [*c]const D3D12_COMPILER_TARGET, pApplicationDesc: [*c]const D3D12_APPLICATION_DESC, riid: [*c]const GUID, ppCompilerCacheSession: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateCompiler: *const fn (self: *ID3D12CompilerFactory, pCompilerCacheSession: [*c]ID3D12CompilerCacheSession, riid: [*c]const GUID, ppCompiler: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3D12CompilerFactory, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3D12CompilerFactory) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3D12CompilerFactory) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn EnumerateAdapterFamilies(self: *ID3D12CompilerFactory, AdapterFamilyIndex: u32, pAdapterFamily: [*c]D3D12_ADAPTER_FAMILY) HRESULT {
-        return self.lpVtbl.EnumerateAdapterFamilies(self, AdapterFamilyIndex, pAdapterFamily);
-    }
-    pub fn EnumerateAdapterFamilyABIVersions(self: *ID3D12CompilerFactory, AdapterFamilyIndex: u32, pNumABIVersions: [*c]u32, pABIVersions: [*c]u64) HRESULT {
-        return self.lpVtbl.EnumerateAdapterFamilyABIVersions(self, AdapterFamilyIndex, pNumABIVersions, pABIVersions);
-    }
-    pub fn EnumerateAdapterFamilyCompilerVersion(self: *ID3D12CompilerFactory, AdapterFamilyIndex: u32, pCompilerVersion: [*c]D3D12_VERSION_NUMBER) HRESULT {
-        return self.lpVtbl.EnumerateAdapterFamilyCompilerVersion(self, AdapterFamilyIndex, pCompilerVersion);
-    }
-    pub fn GetApplicationProfileVersion(self: *ID3D12CompilerFactory, pTarget: [*c]const D3D12_COMPILER_TARGET, pApplicationDesc: [*c]const D3D12_APPLICATION_DESC, pApplicationProfileVersion: [*c]D3D12_VERSION_NUMBER) HRESULT {
-        return self.lpVtbl.GetApplicationProfileVersion(self, pTarget, pApplicationDesc, pApplicationProfileVersion);
-    }
-    pub fn CreateCompilerCacheSession(self: *ID3D12CompilerFactory, pPaths: [*c]const D3D12_COMPILER_DATABASE_PATH, NumPaths: u32, pTarget: [*c]const D3D12_COMPILER_TARGET, pApplicationDesc: [*c]const D3D12_APPLICATION_DESC, riid: [*c]const GUID, ppCompilerCacheSession: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateCompilerCacheSession(self, pPaths, NumPaths, pTarget, pApplicationDesc, riid, ppCompilerCacheSession);
-    }
-    pub fn CreateCompiler(self: *ID3D12CompilerFactory, pCompilerCacheSession: [*c]ID3D12CompilerCacheSession, riid: [*c]const GUID, ppCompiler: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateCompiler(self, pCompilerCacheSession, riid, ppCompiler);
-    }
-};
-pub const ID3D12CompilerFactoryChild = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3D12CompilerFactoryChild, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3D12CompilerFactoryChild) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3D12CompilerFactoryChild) callconv(.winapi) u32,
-        GetFactory: *const fn (self: *ID3D12CompilerFactoryChild, riid: [*c]const GUID, ppCompilerFactory: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3D12CompilerFactoryChild, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3D12CompilerFactoryChild) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3D12CompilerFactoryChild) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn GetFactory(self: *ID3D12CompilerFactoryChild, riid: [*c]const GUID, ppCompilerFactory: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.GetFactory(self, riid, ppCompilerFactory);
-    }
-};
-pub const ID3D12CompilerStateObject = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3D12CompilerStateObject, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3D12CompilerStateObject) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3D12CompilerStateObject) callconv(.winapi) u32,
-        GetCompiler: *const fn (self: *ID3D12CompilerStateObject, riid: [*c]const GUID, ppCompiler: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3D12CompilerStateObject, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3D12CompilerStateObject) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3D12CompilerStateObject) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn GetCompiler(self: *ID3D12CompilerStateObject, riid: [*c]const GUID, ppCompiler: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.GetCompiler(self, riid, ppCompiler);
     }
 };
 pub const ID3D12Debug = extern struct {
@@ -212669,399 +212247,6 @@ pub const ID3D12Device14 = extern struct {
     }
     pub fn CreateRootSignatureFromSubobjectInLibrary(self: *ID3D12Device14, nodeMask: u32, pLibraryBlob: ?*const anyopaque, blobLengthInBytes: usize, subobjectName: PWSTR, riid: [*c]const GUID, ppvRootSignature: [*c]?*anyopaque) HRESULT {
         return self.lpVtbl.CreateRootSignatureFromSubobjectInLibrary(self, nodeMask, pLibraryBlob, blobLengthInBytes, subobjectName, riid, ppvRootSignature);
-    }
-};
-pub const ID3D12Device15 = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3D12Device15, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3D12Device15) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3D12Device15) callconv(.winapi) u32,
-        GetPrivateData: *const fn (self: *ID3D12Device15, guid: [*c]const GUID, pDataSize: [*c]u32, pData: ?*anyopaque) callconv(.winapi) HRESULT,
-        SetPrivateData: *const fn (self: *ID3D12Device15, guid: [*c]const GUID, DataSize: u32, pData: ?*const anyopaque) callconv(.winapi) HRESULT,
-        SetPrivateDataInterface: *const fn (self: *ID3D12Device15, guid: [*c]const GUID, pData: [*c]const IUnknown) callconv(.winapi) HRESULT,
-        SetName: *const fn (self: *ID3D12Device15, Name: PWSTR) callconv(.winapi) HRESULT,
-        GetNodeCount: *const fn (self: *ID3D12Device15) callconv(.winapi) u32,
-        CreateCommandQueue: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_COMMAND_QUEUE_DESC, riid: [*c]const GUID, ppCommandQueue: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateCommandAllocator: *const fn (self: *ID3D12Device15, type: i32, riid: [*c]const GUID, ppCommandAllocator: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateGraphicsPipelineState: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_GRAPHICS_PIPELINE_STATE_DESC, riid: [*c]const GUID, ppPipelineState: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateComputePipelineState: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_COMPUTE_PIPELINE_STATE_DESC, riid: [*c]const GUID, ppPipelineState: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateCommandList: *const fn (self: *ID3D12Device15, nodeMask: u32, type: i32, pCommandAllocator: [*c]ID3D12CommandAllocator, pInitialState: [*c]ID3D12PipelineState, riid: [*c]const GUID, ppCommandList: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CheckFeatureSupport: *const fn (self: *ID3D12Device15, Feature: i32, pFeatureSupportData: ?*anyopaque, FeatureSupportDataSize: u32) callconv(.winapi) HRESULT,
-        CreateDescriptorHeap: *const fn (self: *ID3D12Device15, pDescriptorHeapDesc: [*c]const D3D12_DESCRIPTOR_HEAP_DESC, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        GetDescriptorHandleIncrementSize: *const fn (self: *ID3D12Device15, DescriptorHeapType: i32) callconv(.winapi) u32,
-        CreateRootSignature: *const fn (self: *ID3D12Device15, nodeMask: u32, pBlobWithRootSignature: ?*const anyopaque, blobLengthInBytes: usize, riid: [*c]const GUID, ppvRootSignature: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateConstantBufferView: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_CONSTANT_BUFFER_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) callconv(.winapi) void,
-        CreateShaderResourceView: *const fn (self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_SHADER_RESOURCE_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) callconv(.winapi) void,
-        CreateUnorderedAccessView: *const fn (self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pCounterResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_UNORDERED_ACCESS_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) callconv(.winapi) void,
-        CreateRenderTargetView: *const fn (self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_RENDER_TARGET_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) callconv(.winapi) void,
-        CreateDepthStencilView: *const fn (self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_DEPTH_STENCIL_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) callconv(.winapi) void,
-        CreateSampler: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_SAMPLER_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) callconv(.winapi) void,
-        CopyDescriptors: *const fn (self: *ID3D12Device15, NumDestDescriptorRanges: u32, pDestDescriptorRangeStarts: [*c]const D3D12_CPU_DESCRIPTOR_HANDLE, pDestDescriptorRangeSizes: [*c]const u32, NumSrcDescriptorRanges: u32, pSrcDescriptorRangeStarts: [*c]const D3D12_CPU_DESCRIPTOR_HANDLE, pSrcDescriptorRangeSizes: [*c]const u32, DescriptorHeapsType: i32) callconv(.winapi) void,
-        CopyDescriptorsSimple: *const fn (self: *ID3D12Device15, NumDescriptors: u32, DestDescriptorRangeStart: D3D12_CPU_DESCRIPTOR_HANDLE, SrcDescriptorRangeStart: D3D12_CPU_DESCRIPTOR_HANDLE, DescriptorHeapsType: i32) callconv(.winapi) void,
-        GetResourceAllocationInfo: *const fn (self: *ID3D12Device15, result: *D3D12_RESOURCE_ALLOCATION_INFO, visibleMask: u32, numResourceDescs: u32, pResourceDescs: [*c]const D3D12_RESOURCE_DESC) callconv(.winapi) void,
-        GetCustomHeapProperties: *const fn (self: *ID3D12Device15, result: *D3D12_HEAP_PROPERTIES, nodeMask: u32, heapType: i32) callconv(.winapi) void,
-        CreateCommittedResource: *const fn (self: *ID3D12Device15, pHeapProperties: [*c]const D3D12_HEAP_PROPERTIES, HeapFlags: i32, pDesc: [*c]const D3D12_RESOURCE_DESC, InitialResourceState: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, riidResource: [*c]const GUID, ppvResource: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateHeap: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_HEAP_DESC, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreatePlacedResource: *const fn (self: *ID3D12Device15, pHeap: [*c]ID3D12Heap, HeapOffset: u64, pDesc: [*c]const D3D12_RESOURCE_DESC, InitialState: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, riid: [*c]const GUID, ppvResource: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateReservedResource: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_RESOURCE_DESC, InitialState: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, riid: [*c]const GUID, ppvResource: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateSharedHandle: *const fn (self: *ID3D12Device15, pObject: [*c]ID3D12DeviceChild, pAttributes: [*c]const SECURITY_ATTRIBUTES, Access: u32, Name: PWSTR, pHandle: [*c]HANDLE) callconv(.winapi) HRESULT,
-        OpenSharedHandle: *const fn (self: *ID3D12Device15, NTHandle: HANDLE, riid: [*c]const GUID, ppvObj: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        OpenSharedHandleByName: *const fn (self: *ID3D12Device15, Name: PWSTR, Access: u32, pNTHandle: [*c]HANDLE) callconv(.winapi) HRESULT,
-        MakeResident: *const fn (self: *ID3D12Device15, NumObjects: u32, ppObjects: [*c][*c]ID3D12Pageable) callconv(.winapi) HRESULT,
-        Evict: *const fn (self: *ID3D12Device15, NumObjects: u32, ppObjects: [*c][*c]ID3D12Pageable) callconv(.winapi) HRESULT,
-        CreateFence: *const fn (self: *ID3D12Device15, InitialValue: u64, Flags: i32, riid: [*c]const GUID, ppFence: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        GetDeviceRemovedReason: *const fn (self: *ID3D12Device15) callconv(.winapi) HRESULT,
-        GetCopyableFootprints: *const fn (self: *ID3D12Device15, pResourceDesc: [*c]const D3D12_RESOURCE_DESC, FirstSubresource: u32, NumSubresources: u32, BaseOffset: u64, pLayouts: [*c]D3D12_PLACED_SUBRESOURCE_FOOTPRINT, pNumRows: [*c]u32, pRowSizeInBytes: [*c]u64, pTotalBytes: [*c]u64) callconv(.winapi) void,
-        CreateQueryHeap: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_QUERY_HEAP_DESC, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        SetStablePowerState: *const fn (self: *ID3D12Device15, Enable: BOOL) callconv(.winapi) HRESULT,
-        CreateCommandSignature: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_COMMAND_SIGNATURE_DESC, pRootSignature: [*c]ID3D12RootSignature, riid: [*c]const GUID, ppvCommandSignature: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        GetResourceTiling: *const fn (self: *ID3D12Device15, pTiledResource: [*c]ID3D12Resource, pNumTilesForEntireResource: [*c]u32, pPackedMipDesc: [*c]D3D12_PACKED_MIP_INFO, pStandardTileShapeForNonPackedMips: [*c]D3D12_TILE_SHAPE, pNumSubresourceTilings: [*c]u32, FirstSubresourceTilingToGet: u32, pSubresourceTilingsForNonPackedMips: [*c]D3D12_SUBRESOURCE_TILING) callconv(.winapi) void,
-        GetAdapterLuid: *const fn (self: *ID3D12Device15, result: *LUID) callconv(.winapi) void,
-        CreatePipelineLibrary: *const fn (self: *ID3D12Device15, pLibraryBlob: ?*const anyopaque, BlobLength: usize, riid: [*c]const GUID, ppPipelineLibrary: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        SetEventOnMultipleFenceCompletion: *const fn (self: *ID3D12Device15, ppFences: [*c][*c]ID3D12Fence, pFenceValues: [*c]const u64, NumFences: u32, Flags: i32, hEvent: HANDLE) callconv(.winapi) HRESULT,
-        SetResidencyPriority: *const fn (self: *ID3D12Device15, NumObjects: u32, ppObjects: [*c][*c]ID3D12Pageable, pPriorities: [*c]const i32) callconv(.winapi) HRESULT,
-        CreatePipelineState: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_PIPELINE_STATE_STREAM_DESC, riid: [*c]const GUID, ppPipelineState: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        OpenExistingHeapFromAddress: *const fn (self: *ID3D12Device15, pAddress: ?*const anyopaque, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        OpenExistingHeapFromFileMapping: *const fn (self: *ID3D12Device15, hFileMapping: HANDLE, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        EnqueueMakeResident: *const fn (self: *ID3D12Device15, Flags: i32, NumObjects: u32, ppObjects: [*c][*c]ID3D12Pageable, pFenceToSignal: [*c]ID3D12Fence, FenceValueToSignal: u64) callconv(.winapi) HRESULT,
-        CreateCommandList1: *const fn (self: *ID3D12Device15, nodeMask: u32, type: i32, flags: i32, riid: [*c]const GUID, ppCommandList: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateProtectedResourceSession: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_PROTECTED_RESOURCE_SESSION_DESC, riid: [*c]const GUID, ppSession: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateCommittedResource1: *const fn (self: *ID3D12Device15, pHeapProperties: [*c]const D3D12_HEAP_PROPERTIES, HeapFlags: i32, pDesc: [*c]const D3D12_RESOURCE_DESC, InitialResourceState: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, pProtectedSession: [*c]ID3D12ProtectedResourceSession, riidResource: [*c]const GUID, ppvResource: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateHeap1: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_HEAP_DESC, pProtectedSession: [*c]ID3D12ProtectedResourceSession, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateReservedResource1: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_RESOURCE_DESC, InitialState: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, pProtectedSession: [*c]ID3D12ProtectedResourceSession, riid: [*c]const GUID, ppvResource: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        GetResourceAllocationInfo1: *const fn (self: *ID3D12Device15, result: *D3D12_RESOURCE_ALLOCATION_INFO, visibleMask: u32, numResourceDescs: u32, pResourceDescs: [*c]const D3D12_RESOURCE_DESC, pResourceAllocationInfo1: [*c]D3D12_RESOURCE_ALLOCATION_INFO1) callconv(.winapi) void,
-        CreateLifetimeTracker: *const fn (self: *ID3D12Device15, pOwner: [*c]ID3D12LifetimeOwner, riid: [*c]const GUID, ppvTracker: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        RemoveDevice: *const fn (self: *ID3D12Device15) callconv(.winapi) void,
-        EnumerateMetaCommands: *const fn (self: *ID3D12Device15, pNumMetaCommands: [*c]u32, pDescs: [*c]D3D12_META_COMMAND_DESC) callconv(.winapi) HRESULT,
-        EnumerateMetaCommandParameters: *const fn (self: *ID3D12Device15, CommandId: [*c]const GUID, Stage: i32, pTotalStructureSizeInBytes: [*c]u32, pParameterCount: [*c]u32, pParameterDescs: [*c]D3D12_META_COMMAND_PARAMETER_DESC) callconv(.winapi) HRESULT,
-        CreateMetaCommand: *const fn (self: *ID3D12Device15, CommandId: [*c]const GUID, NodeMask: u32, pCreationParametersData: ?*const anyopaque, CreationParametersDataSizeInBytes: usize, riid: [*c]const GUID, ppMetaCommand: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateStateObject: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_STATE_OBJECT_DESC, riid: [*c]const GUID, ppStateObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        GetRaytracingAccelerationStructurePrebuildInfo: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_INPUTS, pInfo: [*c]D3D12_RAYTRACING_ACCELERATION_STRUCTURE_PREBUILD_INFO) callconv(.winapi) void,
-        CheckDriverMatchingIdentifier: *const fn (self: *ID3D12Device15, SerializedDataType: i32, pIdentifierToCheck: [*c]const D3D12_SERIALIZED_DATA_DRIVER_MATCHING_IDENTIFIER) callconv(.winapi) i32,
-        SetBackgroundProcessingMode: *const fn (self: *ID3D12Device15, Mode: i32, MeasurementsAction: i32, hEventToSignalUponCompletion: HANDLE, pbFurtherMeasurementsDesired: [*c]BOOL) callconv(.winapi) HRESULT,
-        AddToStateObject: *const fn (self: *ID3D12Device15, pAddition: [*c]const D3D12_STATE_OBJECT_DESC, pStateObjectToGrowFrom: [*c]ID3D12StateObject, riid: [*c]const GUID, ppNewStateObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateProtectedResourceSession1: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_PROTECTED_RESOURCE_SESSION_DESC1, riid: [*c]const GUID, ppSession: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        GetResourceAllocationInfo2: *const fn (self: *ID3D12Device15, result: *D3D12_RESOURCE_ALLOCATION_INFO, visibleMask: u32, numResourceDescs: u32, pResourceDescs: [*c]const D3D12_RESOURCE_DESC1, pResourceAllocationInfo1: [*c]D3D12_RESOURCE_ALLOCATION_INFO1) callconv(.winapi) void,
-        CreateCommittedResource2: *const fn (self: *ID3D12Device15, pHeapProperties: [*c]const D3D12_HEAP_PROPERTIES, HeapFlags: i32, pDesc: [*c]const D3D12_RESOURCE_DESC1, InitialResourceState: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, pProtectedSession: [*c]ID3D12ProtectedResourceSession, riidResource: [*c]const GUID, ppvResource: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreatePlacedResource1: *const fn (self: *ID3D12Device15, pHeap: [*c]ID3D12Heap, HeapOffset: u64, pDesc: [*c]const D3D12_RESOURCE_DESC1, InitialState: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, riid: [*c]const GUID, ppvResource: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateSamplerFeedbackUnorderedAccessView: *const fn (self: *ID3D12Device15, pTargetedResource: [*c]ID3D12Resource, pFeedbackResource: [*c]ID3D12Resource, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) callconv(.winapi) void,
-        GetCopyableFootprints1: *const fn (self: *ID3D12Device15, pResourceDesc: [*c]const D3D12_RESOURCE_DESC1, FirstSubresource: u32, NumSubresources: u32, BaseOffset: u64, pLayouts: [*c]D3D12_PLACED_SUBRESOURCE_FOOTPRINT, pNumRows: [*c]u32, pRowSizeInBytes: [*c]u64, pTotalBytes: [*c]u64) callconv(.winapi) void,
-        CreateShaderCacheSession: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_SHADER_CACHE_SESSION_DESC, riid: [*c]const GUID, ppvSession: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        ShaderCacheControl: *const fn (self: *ID3D12Device15, Kinds: i32, Control: i32) callconv(.winapi) HRESULT,
-        CreateCommandQueue1: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_COMMAND_QUEUE_DESC, CreatorID: [*c]const GUID, riid: [*c]const GUID, ppCommandQueue: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateCommittedResource3: *const fn (self: *ID3D12Device15, pHeapProperties: [*c]const D3D12_HEAP_PROPERTIES, HeapFlags: i32, pDesc: [*c]const D3D12_RESOURCE_DESC1, InitialLayout: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, pProtectedSession: [*c]ID3D12ProtectedResourceSession, NumCastableFormats: u32, pCastableFormats: [*c]const i32, riidResource: [*c]const GUID, ppvResource: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreatePlacedResource2: *const fn (self: *ID3D12Device15, pHeap: [*c]ID3D12Heap, HeapOffset: u64, pDesc: [*c]const D3D12_RESOURCE_DESC1, InitialLayout: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, NumCastableFormats: u32, pCastableFormats: [*c]const i32, riid: [*c]const GUID, ppvResource: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateReservedResource2: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_RESOURCE_DESC, InitialLayout: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, pProtectedSession: [*c]ID3D12ProtectedResourceSession, NumCastableFormats: u32, pCastableFormats: [*c]const i32, riid: [*c]const GUID, ppvResource: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateSampler2: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_SAMPLER_DESC2, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) callconv(.winapi) void,
-        GetResourceAllocationInfo3: *const fn (self: *ID3D12Device15, result: *D3D12_RESOURCE_ALLOCATION_INFO, visibleMask: u32, numResourceDescs: u32, pResourceDescs: [*c]const D3D12_RESOURCE_DESC1, pNumCastableFormats: [*c]const u32, ppCastableFormats: [*c][*c]const i32, pResourceAllocationInfo1: [*c]D3D12_RESOURCE_ALLOCATION_INFO1) callconv(.winapi) void,
-        OpenExistingHeapFromAddress1: *const fn (self: *ID3D12Device15, pAddress: ?*const anyopaque, size: usize, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateRootSignatureFromSubobjectInLibrary: *const fn (self: *ID3D12Device15, nodeMask: u32, pLibraryBlob: ?*const anyopaque, blobLengthInBytes: usize, subobjectName: PWSTR, riid: [*c]const GUID, ppvRootSignature: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        RegisterTrimNotificationCallback: *const fn (self: *ID3D12Device15, pData: [*c]D3D12_REGISTER_TRIM_NOTIFICATION) callconv(.winapi) HRESULT,
-        UnregisterTrimNotificationCallback: *const fn (self: *ID3D12Device15, CallbackCookie: u32) callconv(.winapi) HRESULT,
-        TryCreateShaderResourceView: *const fn (self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_SHADER_RESOURCE_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) callconv(.winapi) HRESULT,
-        TryCreateUnorderedAccessView: *const fn (self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pCounterResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_UNORDERED_ACCESS_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) callconv(.winapi) HRESULT,
-        TryCreateConstantBufferView: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_CONSTANT_BUFFER_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) callconv(.winapi) HRESULT,
-        TryCreateSampler2: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_SAMPLER_DESC2, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) callconv(.winapi) HRESULT,
-        TryCreateRenderTargetView: *const fn (self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_RENDER_TARGET_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) callconv(.winapi) HRESULT,
-        TryCreateDepthStencilView: *const fn (self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_DEPTH_STENCIL_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) callconv(.winapi) HRESULT,
-        TryCreateSamplerFeedbackUnorderedAccessView: *const fn (self: *ID3D12Device15, pTargetedResource: [*c]ID3D12Resource, pFeedbackResource: [*c]ID3D12Resource, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) callconv(.winapi) HRESULT,
-        CreateQueryHeap1: *const fn (self: *ID3D12Device15, pDesc: [*c]const D3D12_QUERY_HEAP_DESC, Flags: i32, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        ResolveQueryData: *const fn (self: *ID3D12Device15, pQueryHeap: [*c]ID3D12QueryHeap, Type: i32, StartIndex: u32, NumQueries: u32, pResolvedQueryData: ?*anyopaque) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3D12Device15, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3D12Device15) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3D12Device15) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn GetPrivateData(self: *ID3D12Device15, guid: [*c]const GUID, pDataSize: [*c]u32, pData: ?*anyopaque) HRESULT {
-        return self.lpVtbl.GetPrivateData(self, guid, pDataSize, pData);
-    }
-    pub fn SetPrivateData(self: *ID3D12Device15, guid: [*c]const GUID, DataSize: u32, pData: ?*const anyopaque) HRESULT {
-        return self.lpVtbl.SetPrivateData(self, guid, DataSize, pData);
-    }
-    pub fn SetPrivateDataInterface(self: *ID3D12Device15, guid: [*c]const GUID, pData: [*c]const IUnknown) HRESULT {
-        return self.lpVtbl.SetPrivateDataInterface(self, guid, pData);
-    }
-    pub fn SetName(self: *ID3D12Device15, Name: PWSTR) HRESULT {
-        return self.lpVtbl.SetName(self, Name);
-    }
-    pub fn GetNodeCount(self: *ID3D12Device15) u32 {
-        return self.lpVtbl.GetNodeCount(self);
-    }
-    pub fn CreateCommandQueue(self: *ID3D12Device15, pDesc: [*c]const D3D12_COMMAND_QUEUE_DESC, riid: [*c]const GUID, ppCommandQueue: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateCommandQueue(self, pDesc, riid, ppCommandQueue);
-    }
-    pub fn CreateCommandAllocator(self: *ID3D12Device15, @"type": i32, riid: [*c]const GUID, ppCommandAllocator: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateCommandAllocator(self, @"type", riid, ppCommandAllocator);
-    }
-    pub fn CreateGraphicsPipelineState(self: *ID3D12Device15, pDesc: [*c]const D3D12_GRAPHICS_PIPELINE_STATE_DESC, riid: [*c]const GUID, ppPipelineState: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateGraphicsPipelineState(self, pDesc, riid, ppPipelineState);
-    }
-    pub fn CreateComputePipelineState(self: *ID3D12Device15, pDesc: [*c]const D3D12_COMPUTE_PIPELINE_STATE_DESC, riid: [*c]const GUID, ppPipelineState: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateComputePipelineState(self, pDesc, riid, ppPipelineState);
-    }
-    pub fn CreateCommandList(self: *ID3D12Device15, nodeMask: u32, @"type": i32, pCommandAllocator: [*c]ID3D12CommandAllocator, pInitialState: [*c]ID3D12PipelineState, riid: [*c]const GUID, ppCommandList: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateCommandList(self, nodeMask, @"type", pCommandAllocator, pInitialState, riid, ppCommandList);
-    }
-    pub fn CheckFeatureSupport(self: *ID3D12Device15, Feature: i32, pFeatureSupportData: ?*anyopaque, FeatureSupportDataSize: u32) HRESULT {
-        return self.lpVtbl.CheckFeatureSupport(self, Feature, pFeatureSupportData, FeatureSupportDataSize);
-    }
-    pub fn CreateDescriptorHeap(self: *ID3D12Device15, pDescriptorHeapDesc: [*c]const D3D12_DESCRIPTOR_HEAP_DESC, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateDescriptorHeap(self, pDescriptorHeapDesc, riid, ppvHeap);
-    }
-    pub fn GetDescriptorHandleIncrementSize(self: *ID3D12Device15, DescriptorHeapType: i32) u32 {
-        return self.lpVtbl.GetDescriptorHandleIncrementSize(self, DescriptorHeapType);
-    }
-    pub fn CreateRootSignature(self: *ID3D12Device15, nodeMask: u32, pBlobWithRootSignature: ?*const anyopaque, blobLengthInBytes: usize, riid: [*c]const GUID, ppvRootSignature: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateRootSignature(self, nodeMask, pBlobWithRootSignature, blobLengthInBytes, riid, ppvRootSignature);
-    }
-    pub fn CreateConstantBufferView(self: *ID3D12Device15, pDesc: [*c]const D3D12_CONSTANT_BUFFER_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) void {
-        return self.lpVtbl.CreateConstantBufferView(self, pDesc, DestDescriptor);
-    }
-    pub fn CreateShaderResourceView(self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_SHADER_RESOURCE_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) void {
-        return self.lpVtbl.CreateShaderResourceView(self, pResource, pDesc, DestDescriptor);
-    }
-    pub fn CreateUnorderedAccessView(self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pCounterResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_UNORDERED_ACCESS_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) void {
-        return self.lpVtbl.CreateUnorderedAccessView(self, pResource, pCounterResource, pDesc, DestDescriptor);
-    }
-    pub fn CreateRenderTargetView(self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_RENDER_TARGET_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) void {
-        return self.lpVtbl.CreateRenderTargetView(self, pResource, pDesc, DestDescriptor);
-    }
-    pub fn CreateDepthStencilView(self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_DEPTH_STENCIL_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) void {
-        return self.lpVtbl.CreateDepthStencilView(self, pResource, pDesc, DestDescriptor);
-    }
-    pub fn CreateSampler(self: *ID3D12Device15, pDesc: [*c]const D3D12_SAMPLER_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) void {
-        return self.lpVtbl.CreateSampler(self, pDesc, DestDescriptor);
-    }
-    pub fn CopyDescriptors(self: *ID3D12Device15, NumDestDescriptorRanges: u32, pDestDescriptorRangeStarts: [*c]const D3D12_CPU_DESCRIPTOR_HANDLE, pDestDescriptorRangeSizes: [*c]const u32, NumSrcDescriptorRanges: u32, pSrcDescriptorRangeStarts: [*c]const D3D12_CPU_DESCRIPTOR_HANDLE, pSrcDescriptorRangeSizes: [*c]const u32, DescriptorHeapsType: i32) void {
-        return self.lpVtbl.CopyDescriptors(self, NumDestDescriptorRanges, pDestDescriptorRangeStarts, pDestDescriptorRangeSizes, NumSrcDescriptorRanges, pSrcDescriptorRangeStarts, pSrcDescriptorRangeSizes, DescriptorHeapsType);
-    }
-    pub fn CopyDescriptorsSimple(self: *ID3D12Device15, NumDescriptors: u32, DestDescriptorRangeStart: D3D12_CPU_DESCRIPTOR_HANDLE, SrcDescriptorRangeStart: D3D12_CPU_DESCRIPTOR_HANDLE, DescriptorHeapsType: i32) void {
-        return self.lpVtbl.CopyDescriptorsSimple(self, NumDescriptors, DestDescriptorRangeStart, SrcDescriptorRangeStart, DescriptorHeapsType);
-    }
-    pub fn GetResourceAllocationInfo(self: *ID3D12Device15, visibleMask: u32, numResourceDescs: u32, pResourceDescs: [*c]const D3D12_RESOURCE_DESC) D3D12_RESOURCE_ALLOCATION_INFO {
-        var result: D3D12_RESOURCE_ALLOCATION_INFO = undefined;
-        self.lpVtbl.GetResourceAllocationInfo(self, &result, visibleMask, numResourceDescs, pResourceDescs);
-        return result;
-    }
-    pub fn GetCustomHeapProperties(self: *ID3D12Device15, nodeMask: u32, heapType: i32) D3D12_HEAP_PROPERTIES {
-        var result: D3D12_HEAP_PROPERTIES = undefined;
-        self.lpVtbl.GetCustomHeapProperties(self, &result, nodeMask, heapType);
-        return result;
-    }
-    pub fn CreateCommittedResource(self: *ID3D12Device15, pHeapProperties: [*c]const D3D12_HEAP_PROPERTIES, HeapFlags: i32, pDesc: [*c]const D3D12_RESOURCE_DESC, InitialResourceState: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, riidResource: [*c]const GUID, ppvResource: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateCommittedResource(self, pHeapProperties, HeapFlags, pDesc, InitialResourceState, pOptimizedClearValue, riidResource, ppvResource);
-    }
-    pub fn CreateHeap(self: *ID3D12Device15, pDesc: [*c]const D3D12_HEAP_DESC, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateHeap(self, pDesc, riid, ppvHeap);
-    }
-    pub fn CreatePlacedResource(self: *ID3D12Device15, pHeap: [*c]ID3D12Heap, HeapOffset: u64, pDesc: [*c]const D3D12_RESOURCE_DESC, InitialState: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, riid: [*c]const GUID, ppvResource: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreatePlacedResource(self, pHeap, HeapOffset, pDesc, InitialState, pOptimizedClearValue, riid, ppvResource);
-    }
-    pub fn CreateReservedResource(self: *ID3D12Device15, pDesc: [*c]const D3D12_RESOURCE_DESC, InitialState: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, riid: [*c]const GUID, ppvResource: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateReservedResource(self, pDesc, InitialState, pOptimizedClearValue, riid, ppvResource);
-    }
-    pub fn CreateSharedHandle(self: *ID3D12Device15, pObject: [*c]ID3D12DeviceChild, pAttributes: [*c]const SECURITY_ATTRIBUTES, Access: u32, Name: PWSTR, pHandle: [*c]HANDLE) HRESULT {
-        return self.lpVtbl.CreateSharedHandle(self, pObject, pAttributes, Access, Name, pHandle);
-    }
-    pub fn OpenSharedHandle(self: *ID3D12Device15, NTHandle: HANDLE, riid: [*c]const GUID, ppvObj: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.OpenSharedHandle(self, NTHandle, riid, ppvObj);
-    }
-    pub fn OpenSharedHandleByName(self: *ID3D12Device15, Name: PWSTR, Access: u32, pNTHandle: [*c]HANDLE) HRESULT {
-        return self.lpVtbl.OpenSharedHandleByName(self, Name, Access, pNTHandle);
-    }
-    pub fn MakeResident(self: *ID3D12Device15, NumObjects: u32, ppObjects: [*c][*c]ID3D12Pageable) HRESULT {
-        return self.lpVtbl.MakeResident(self, NumObjects, ppObjects);
-    }
-    pub fn Evict(self: *ID3D12Device15, NumObjects: u32, ppObjects: [*c][*c]ID3D12Pageable) HRESULT {
-        return self.lpVtbl.Evict(self, NumObjects, ppObjects);
-    }
-    pub fn CreateFence(self: *ID3D12Device15, InitialValue: u64, Flags: i32, riid: [*c]const GUID, ppFence: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateFence(self, InitialValue, Flags, riid, ppFence);
-    }
-    pub fn GetDeviceRemovedReason(self: *ID3D12Device15) HRESULT {
-        return self.lpVtbl.GetDeviceRemovedReason(self);
-    }
-    pub fn GetCopyableFootprints(self: *ID3D12Device15, pResourceDesc: [*c]const D3D12_RESOURCE_DESC, FirstSubresource: u32, NumSubresources: u32, BaseOffset: u64, pLayouts: [*c]D3D12_PLACED_SUBRESOURCE_FOOTPRINT, pNumRows: [*c]u32, pRowSizeInBytes: [*c]u64, pTotalBytes: [*c]u64) void {
-        return self.lpVtbl.GetCopyableFootprints(self, pResourceDesc, FirstSubresource, NumSubresources, BaseOffset, pLayouts, pNumRows, pRowSizeInBytes, pTotalBytes);
-    }
-    pub fn CreateQueryHeap(self: *ID3D12Device15, pDesc: [*c]const D3D12_QUERY_HEAP_DESC, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateQueryHeap(self, pDesc, riid, ppvHeap);
-    }
-    pub fn SetStablePowerState(self: *ID3D12Device15, Enable: BOOL) HRESULT {
-        return self.lpVtbl.SetStablePowerState(self, Enable);
-    }
-    pub fn CreateCommandSignature(self: *ID3D12Device15, pDesc: [*c]const D3D12_COMMAND_SIGNATURE_DESC, pRootSignature: [*c]ID3D12RootSignature, riid: [*c]const GUID, ppvCommandSignature: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateCommandSignature(self, pDesc, pRootSignature, riid, ppvCommandSignature);
-    }
-    pub fn GetResourceTiling(self: *ID3D12Device15, pTiledResource: [*c]ID3D12Resource, pNumTilesForEntireResource: [*c]u32, pPackedMipDesc: [*c]D3D12_PACKED_MIP_INFO, pStandardTileShapeForNonPackedMips: [*c]D3D12_TILE_SHAPE, pNumSubresourceTilings: [*c]u32, FirstSubresourceTilingToGet: u32, pSubresourceTilingsForNonPackedMips: [*c]D3D12_SUBRESOURCE_TILING) void {
-        return self.lpVtbl.GetResourceTiling(self, pTiledResource, pNumTilesForEntireResource, pPackedMipDesc, pStandardTileShapeForNonPackedMips, pNumSubresourceTilings, FirstSubresourceTilingToGet, pSubresourceTilingsForNonPackedMips);
-    }
-    pub fn GetAdapterLuid(self: *ID3D12Device15) LUID {
-        var result: LUID = undefined;
-        self.lpVtbl.GetAdapterLuid(self, &result);
-        return result;
-    }
-    pub fn CreatePipelineLibrary(self: *ID3D12Device15, pLibraryBlob: ?*const anyopaque, BlobLength: usize, riid: [*c]const GUID, ppPipelineLibrary: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreatePipelineLibrary(self, pLibraryBlob, BlobLength, riid, ppPipelineLibrary);
-    }
-    pub fn SetEventOnMultipleFenceCompletion(self: *ID3D12Device15, ppFences: [*c][*c]ID3D12Fence, pFenceValues: [*c]const u64, NumFences: u32, Flags: i32, hEvent: HANDLE) HRESULT {
-        return self.lpVtbl.SetEventOnMultipleFenceCompletion(self, ppFences, pFenceValues, NumFences, Flags, hEvent);
-    }
-    pub fn SetResidencyPriority(self: *ID3D12Device15, NumObjects: u32, ppObjects: [*c][*c]ID3D12Pageable, pPriorities: [*c]const i32) HRESULT {
-        return self.lpVtbl.SetResidencyPriority(self, NumObjects, ppObjects, pPriorities);
-    }
-    pub fn CreatePipelineState(self: *ID3D12Device15, pDesc: [*c]const D3D12_PIPELINE_STATE_STREAM_DESC, riid: [*c]const GUID, ppPipelineState: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreatePipelineState(self, pDesc, riid, ppPipelineState);
-    }
-    pub fn OpenExistingHeapFromAddress(self: *ID3D12Device15, pAddress: ?*const anyopaque, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.OpenExistingHeapFromAddress(self, pAddress, riid, ppvHeap);
-    }
-    pub fn OpenExistingHeapFromFileMapping(self: *ID3D12Device15, hFileMapping: HANDLE, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.OpenExistingHeapFromFileMapping(self, hFileMapping, riid, ppvHeap);
-    }
-    pub fn EnqueueMakeResident(self: *ID3D12Device15, Flags: i32, NumObjects: u32, ppObjects: [*c][*c]ID3D12Pageable, pFenceToSignal: [*c]ID3D12Fence, FenceValueToSignal: u64) HRESULT {
-        return self.lpVtbl.EnqueueMakeResident(self, Flags, NumObjects, ppObjects, pFenceToSignal, FenceValueToSignal);
-    }
-    pub fn CreateCommandList1(self: *ID3D12Device15, nodeMask: u32, @"type": i32, flags: i32, riid: [*c]const GUID, ppCommandList: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateCommandList1(self, nodeMask, @"type", flags, riid, ppCommandList);
-    }
-    pub fn CreateProtectedResourceSession(self: *ID3D12Device15, pDesc: [*c]const D3D12_PROTECTED_RESOURCE_SESSION_DESC, riid: [*c]const GUID, ppSession: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateProtectedResourceSession(self, pDesc, riid, ppSession);
-    }
-    pub fn CreateCommittedResource1(self: *ID3D12Device15, pHeapProperties: [*c]const D3D12_HEAP_PROPERTIES, HeapFlags: i32, pDesc: [*c]const D3D12_RESOURCE_DESC, InitialResourceState: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, pProtectedSession: [*c]ID3D12ProtectedResourceSession, riidResource: [*c]const GUID, ppvResource: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateCommittedResource1(self, pHeapProperties, HeapFlags, pDesc, InitialResourceState, pOptimizedClearValue, pProtectedSession, riidResource, ppvResource);
-    }
-    pub fn CreateHeap1(self: *ID3D12Device15, pDesc: [*c]const D3D12_HEAP_DESC, pProtectedSession: [*c]ID3D12ProtectedResourceSession, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateHeap1(self, pDesc, pProtectedSession, riid, ppvHeap);
-    }
-    pub fn CreateReservedResource1(self: *ID3D12Device15, pDesc: [*c]const D3D12_RESOURCE_DESC, InitialState: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, pProtectedSession: [*c]ID3D12ProtectedResourceSession, riid: [*c]const GUID, ppvResource: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateReservedResource1(self, pDesc, InitialState, pOptimizedClearValue, pProtectedSession, riid, ppvResource);
-    }
-    pub fn GetResourceAllocationInfo1(self: *ID3D12Device15, visibleMask: u32, numResourceDescs: u32, pResourceDescs: [*c]const D3D12_RESOURCE_DESC, pResourceAllocationInfo1: [*c]D3D12_RESOURCE_ALLOCATION_INFO1) D3D12_RESOURCE_ALLOCATION_INFO {
-        var result: D3D12_RESOURCE_ALLOCATION_INFO = undefined;
-        self.lpVtbl.GetResourceAllocationInfo1(self, &result, visibleMask, numResourceDescs, pResourceDescs, pResourceAllocationInfo1);
-        return result;
-    }
-    pub fn CreateLifetimeTracker(self: *ID3D12Device15, pOwner: [*c]ID3D12LifetimeOwner, riid: [*c]const GUID, ppvTracker: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateLifetimeTracker(self, pOwner, riid, ppvTracker);
-    }
-    pub fn RemoveDevice(self: *ID3D12Device15) void {
-        return self.lpVtbl.RemoveDevice(self);
-    }
-    pub fn EnumerateMetaCommands(self: *ID3D12Device15, pNumMetaCommands: [*c]u32, pDescs: [*c]D3D12_META_COMMAND_DESC) HRESULT {
-        return self.lpVtbl.EnumerateMetaCommands(self, pNumMetaCommands, pDescs);
-    }
-    pub fn EnumerateMetaCommandParameters(self: *ID3D12Device15, CommandId: [*c]const GUID, Stage: i32, pTotalStructureSizeInBytes: [*c]u32, pParameterCount: [*c]u32, pParameterDescs: [*c]D3D12_META_COMMAND_PARAMETER_DESC) HRESULT {
-        return self.lpVtbl.EnumerateMetaCommandParameters(self, CommandId, Stage, pTotalStructureSizeInBytes, pParameterCount, pParameterDescs);
-    }
-    pub fn CreateMetaCommand(self: *ID3D12Device15, CommandId: [*c]const GUID, NodeMask: u32, pCreationParametersData: ?*const anyopaque, CreationParametersDataSizeInBytes: usize, riid: [*c]const GUID, ppMetaCommand: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateMetaCommand(self, CommandId, NodeMask, pCreationParametersData, CreationParametersDataSizeInBytes, riid, ppMetaCommand);
-    }
-    pub fn CreateStateObject(self: *ID3D12Device15, pDesc: [*c]const D3D12_STATE_OBJECT_DESC, riid: [*c]const GUID, ppStateObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateStateObject(self, pDesc, riid, ppStateObject);
-    }
-    pub fn GetRaytracingAccelerationStructurePrebuildInfo(self: *ID3D12Device15, pDesc: [*c]const D3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_INPUTS, pInfo: [*c]D3D12_RAYTRACING_ACCELERATION_STRUCTURE_PREBUILD_INFO) void {
-        return self.lpVtbl.GetRaytracingAccelerationStructurePrebuildInfo(self, pDesc, pInfo);
-    }
-    pub fn CheckDriverMatchingIdentifier(self: *ID3D12Device15, SerializedDataType: i32, pIdentifierToCheck: [*c]const D3D12_SERIALIZED_DATA_DRIVER_MATCHING_IDENTIFIER) i32 {
-        return self.lpVtbl.CheckDriverMatchingIdentifier(self, SerializedDataType, pIdentifierToCheck);
-    }
-    pub fn SetBackgroundProcessingMode(self: *ID3D12Device15, Mode: i32, MeasurementsAction: i32, hEventToSignalUponCompletion: HANDLE, pbFurtherMeasurementsDesired: [*c]BOOL) HRESULT {
-        return self.lpVtbl.SetBackgroundProcessingMode(self, Mode, MeasurementsAction, hEventToSignalUponCompletion, pbFurtherMeasurementsDesired);
-    }
-    pub fn AddToStateObject(self: *ID3D12Device15, pAddition: [*c]const D3D12_STATE_OBJECT_DESC, pStateObjectToGrowFrom: [*c]ID3D12StateObject, riid: [*c]const GUID, ppNewStateObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.AddToStateObject(self, pAddition, pStateObjectToGrowFrom, riid, ppNewStateObject);
-    }
-    pub fn CreateProtectedResourceSession1(self: *ID3D12Device15, pDesc: [*c]const D3D12_PROTECTED_RESOURCE_SESSION_DESC1, riid: [*c]const GUID, ppSession: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateProtectedResourceSession1(self, pDesc, riid, ppSession);
-    }
-    pub fn GetResourceAllocationInfo2(self: *ID3D12Device15, visibleMask: u32, numResourceDescs: u32, pResourceDescs: [*c]const D3D12_RESOURCE_DESC1, pResourceAllocationInfo1: [*c]D3D12_RESOURCE_ALLOCATION_INFO1) D3D12_RESOURCE_ALLOCATION_INFO {
-        var result: D3D12_RESOURCE_ALLOCATION_INFO = undefined;
-        self.lpVtbl.GetResourceAllocationInfo2(self, &result, visibleMask, numResourceDescs, pResourceDescs, pResourceAllocationInfo1);
-        return result;
-    }
-    pub fn CreateCommittedResource2(self: *ID3D12Device15, pHeapProperties: [*c]const D3D12_HEAP_PROPERTIES, HeapFlags: i32, pDesc: [*c]const D3D12_RESOURCE_DESC1, InitialResourceState: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, pProtectedSession: [*c]ID3D12ProtectedResourceSession, riidResource: [*c]const GUID, ppvResource: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateCommittedResource2(self, pHeapProperties, HeapFlags, pDesc, InitialResourceState, pOptimizedClearValue, pProtectedSession, riidResource, ppvResource);
-    }
-    pub fn CreatePlacedResource1(self: *ID3D12Device15, pHeap: [*c]ID3D12Heap, HeapOffset: u64, pDesc: [*c]const D3D12_RESOURCE_DESC1, InitialState: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, riid: [*c]const GUID, ppvResource: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreatePlacedResource1(self, pHeap, HeapOffset, pDesc, InitialState, pOptimizedClearValue, riid, ppvResource);
-    }
-    pub fn CreateSamplerFeedbackUnorderedAccessView(self: *ID3D12Device15, pTargetedResource: [*c]ID3D12Resource, pFeedbackResource: [*c]ID3D12Resource, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) void {
-        return self.lpVtbl.CreateSamplerFeedbackUnorderedAccessView(self, pTargetedResource, pFeedbackResource, DestDescriptor);
-    }
-    pub fn GetCopyableFootprints1(self: *ID3D12Device15, pResourceDesc: [*c]const D3D12_RESOURCE_DESC1, FirstSubresource: u32, NumSubresources: u32, BaseOffset: u64, pLayouts: [*c]D3D12_PLACED_SUBRESOURCE_FOOTPRINT, pNumRows: [*c]u32, pRowSizeInBytes: [*c]u64, pTotalBytes: [*c]u64) void {
-        return self.lpVtbl.GetCopyableFootprints1(self, pResourceDesc, FirstSubresource, NumSubresources, BaseOffset, pLayouts, pNumRows, pRowSizeInBytes, pTotalBytes);
-    }
-    pub fn CreateShaderCacheSession(self: *ID3D12Device15, pDesc: [*c]const D3D12_SHADER_CACHE_SESSION_DESC, riid: [*c]const GUID, ppvSession: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateShaderCacheSession(self, pDesc, riid, ppvSession);
-    }
-    pub fn ShaderCacheControl(self: *ID3D12Device15, Kinds: i32, Control: i32) HRESULT {
-        return self.lpVtbl.ShaderCacheControl(self, Kinds, Control);
-    }
-    pub fn CreateCommandQueue1(self: *ID3D12Device15, pDesc: [*c]const D3D12_COMMAND_QUEUE_DESC, CreatorID: [*c]const GUID, riid: [*c]const GUID, ppCommandQueue: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateCommandQueue1(self, pDesc, CreatorID, riid, ppCommandQueue);
-    }
-    pub fn CreateCommittedResource3(self: *ID3D12Device15, pHeapProperties: [*c]const D3D12_HEAP_PROPERTIES, HeapFlags: i32, pDesc: [*c]const D3D12_RESOURCE_DESC1, InitialLayout: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, pProtectedSession: [*c]ID3D12ProtectedResourceSession, NumCastableFormats: u32, pCastableFormats: [*c]const i32, riidResource: [*c]const GUID, ppvResource: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateCommittedResource3(self, pHeapProperties, HeapFlags, pDesc, InitialLayout, pOptimizedClearValue, pProtectedSession, NumCastableFormats, pCastableFormats, riidResource, ppvResource);
-    }
-    pub fn CreatePlacedResource2(self: *ID3D12Device15, pHeap: [*c]ID3D12Heap, HeapOffset: u64, pDesc: [*c]const D3D12_RESOURCE_DESC1, InitialLayout: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, NumCastableFormats: u32, pCastableFormats: [*c]const i32, riid: [*c]const GUID, ppvResource: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreatePlacedResource2(self, pHeap, HeapOffset, pDesc, InitialLayout, pOptimizedClearValue, NumCastableFormats, pCastableFormats, riid, ppvResource);
-    }
-    pub fn CreateReservedResource2(self: *ID3D12Device15, pDesc: [*c]const D3D12_RESOURCE_DESC, InitialLayout: i32, pOptimizedClearValue: [*c]const D3D12_CLEAR_VALUE, pProtectedSession: [*c]ID3D12ProtectedResourceSession, NumCastableFormats: u32, pCastableFormats: [*c]const i32, riid: [*c]const GUID, ppvResource: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateReservedResource2(self, pDesc, InitialLayout, pOptimizedClearValue, pProtectedSession, NumCastableFormats, pCastableFormats, riid, ppvResource);
-    }
-    pub fn CreateSampler2(self: *ID3D12Device15, pDesc: [*c]const D3D12_SAMPLER_DESC2, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) void {
-        return self.lpVtbl.CreateSampler2(self, pDesc, DestDescriptor);
-    }
-    pub fn GetResourceAllocationInfo3(self: *ID3D12Device15, visibleMask: u32, numResourceDescs: u32, pResourceDescs: [*c]const D3D12_RESOURCE_DESC1, pNumCastableFormats: [*c]const u32, ppCastableFormats: [*c][*c]const i32, pResourceAllocationInfo1: [*c]D3D12_RESOURCE_ALLOCATION_INFO1) D3D12_RESOURCE_ALLOCATION_INFO {
-        var result: D3D12_RESOURCE_ALLOCATION_INFO = undefined;
-        self.lpVtbl.GetResourceAllocationInfo3(self, &result, visibleMask, numResourceDescs, pResourceDescs, pNumCastableFormats, ppCastableFormats, pResourceAllocationInfo1);
-        return result;
-    }
-    pub fn OpenExistingHeapFromAddress1(self: *ID3D12Device15, pAddress: ?*const anyopaque, size: usize, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.OpenExistingHeapFromAddress1(self, pAddress, size, riid, ppvHeap);
-    }
-    pub fn CreateRootSignatureFromSubobjectInLibrary(self: *ID3D12Device15, nodeMask: u32, pLibraryBlob: ?*const anyopaque, blobLengthInBytes: usize, subobjectName: PWSTR, riid: [*c]const GUID, ppvRootSignature: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateRootSignatureFromSubobjectInLibrary(self, nodeMask, pLibraryBlob, blobLengthInBytes, subobjectName, riid, ppvRootSignature);
-    }
-    pub fn RegisterTrimNotificationCallback(self: *ID3D12Device15, pData: [*c]D3D12_REGISTER_TRIM_NOTIFICATION) HRESULT {
-        return self.lpVtbl.RegisterTrimNotificationCallback(self, pData);
-    }
-    pub fn UnregisterTrimNotificationCallback(self: *ID3D12Device15, CallbackCookie: u32) HRESULT {
-        return self.lpVtbl.UnregisterTrimNotificationCallback(self, CallbackCookie);
-    }
-    pub fn TryCreateShaderResourceView(self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_SHADER_RESOURCE_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) HRESULT {
-        return self.lpVtbl.TryCreateShaderResourceView(self, pResource, pDesc, DestDescriptor);
-    }
-    pub fn TryCreateUnorderedAccessView(self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pCounterResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_UNORDERED_ACCESS_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) HRESULT {
-        return self.lpVtbl.TryCreateUnorderedAccessView(self, pResource, pCounterResource, pDesc, DestDescriptor);
-    }
-    pub fn TryCreateConstantBufferView(self: *ID3D12Device15, pDesc: [*c]const D3D12_CONSTANT_BUFFER_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) HRESULT {
-        return self.lpVtbl.TryCreateConstantBufferView(self, pDesc, DestDescriptor);
-    }
-    pub fn TryCreateSampler2(self: *ID3D12Device15, pDesc: [*c]const D3D12_SAMPLER_DESC2, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) HRESULT {
-        return self.lpVtbl.TryCreateSampler2(self, pDesc, DestDescriptor);
-    }
-    pub fn TryCreateRenderTargetView(self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_RENDER_TARGET_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) HRESULT {
-        return self.lpVtbl.TryCreateRenderTargetView(self, pResource, pDesc, DestDescriptor);
-    }
-    pub fn TryCreateDepthStencilView(self: *ID3D12Device15, pResource: [*c]ID3D12Resource, pDesc: [*c]const D3D12_DEPTH_STENCIL_VIEW_DESC, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) HRESULT {
-        return self.lpVtbl.TryCreateDepthStencilView(self, pResource, pDesc, DestDescriptor);
-    }
-    pub fn TryCreateSamplerFeedbackUnorderedAccessView(self: *ID3D12Device15, pTargetedResource: [*c]ID3D12Resource, pFeedbackResource: [*c]ID3D12Resource, DestDescriptor: D3D12_CPU_DESCRIPTOR_HANDLE) HRESULT {
-        return self.lpVtbl.TryCreateSamplerFeedbackUnorderedAccessView(self, pTargetedResource, pFeedbackResource, DestDescriptor);
-    }
-    pub fn CreateQueryHeap1(self: *ID3D12Device15, pDesc: [*c]const D3D12_QUERY_HEAP_DESC, Flags: i32, riid: [*c]const GUID, ppvHeap: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateQueryHeap1(self, pDesc, Flags, riid, ppvHeap);
-    }
-    pub fn ResolveQueryData(self: *ID3D12Device15, pQueryHeap: [*c]ID3D12QueryHeap, Type: i32, StartIndex: u32, NumQueries: u32, pResolvedQueryData: ?*anyopaque) HRESULT {
-        return self.lpVtbl.ResolveQueryData(self, pQueryHeap, Type, StartIndex, NumQueries, pResolvedQueryData);
     }
 };
 pub const ID3D12Device2 = extern struct {
@@ -220488,51 +219673,6 @@ pub const ID3D12RootSignature = extern struct {
         return self.lpVtbl.GetDevice(self, riid, ppvDevice);
     }
 };
-pub const ID3D12RootSignature1 = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3D12RootSignature1, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3D12RootSignature1) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3D12RootSignature1) callconv(.winapi) u32,
-        GetPrivateData: *const fn (self: *ID3D12RootSignature1, guid: [*c]const GUID, pDataSize: [*c]u32, pData: ?*anyopaque) callconv(.winapi) HRESULT,
-        SetPrivateData: *const fn (self: *ID3D12RootSignature1, guid: [*c]const GUID, DataSize: u32, pData: ?*const anyopaque) callconv(.winapi) HRESULT,
-        SetPrivateDataInterface: *const fn (self: *ID3D12RootSignature1, guid: [*c]const GUID, pData: [*c]const IUnknown) callconv(.winapi) HRESULT,
-        SetName: *const fn (self: *ID3D12RootSignature1, Name: PWSTR) callconv(.winapi) HRESULT,
-        GetDevice: *const fn (self: *ID3D12RootSignature1, riid: [*c]const GUID, ppvDevice: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        GetSerializedSize: *const fn (self: *ID3D12RootSignature1) callconv(.winapi) usize,
-        GetSerializedData: *const fn (self: *ID3D12RootSignature1, pData: ?*anyopaque, Size_: usize) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3D12RootSignature1, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3D12RootSignature1) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3D12RootSignature1) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn GetPrivateData(self: *ID3D12RootSignature1, guid: [*c]const GUID, pDataSize: [*c]u32, pData: ?*anyopaque) HRESULT {
-        return self.lpVtbl.GetPrivateData(self, guid, pDataSize, pData);
-    }
-    pub fn SetPrivateData(self: *ID3D12RootSignature1, guid: [*c]const GUID, DataSize: u32, pData: ?*const anyopaque) HRESULT {
-        return self.lpVtbl.SetPrivateData(self, guid, DataSize, pData);
-    }
-    pub fn SetPrivateDataInterface(self: *ID3D12RootSignature1, guid: [*c]const GUID, pData: [*c]const IUnknown) HRESULT {
-        return self.lpVtbl.SetPrivateDataInterface(self, guid, pData);
-    }
-    pub fn SetName(self: *ID3D12RootSignature1, Name: PWSTR) HRESULT {
-        return self.lpVtbl.SetName(self, Name);
-    }
-    pub fn GetDevice(self: *ID3D12RootSignature1, riid: [*c]const GUID, ppvDevice: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.GetDevice(self, riid, ppvDevice);
-    }
-    pub fn GetSerializedSize(self: *ID3D12RootSignature1) usize {
-        return self.lpVtbl.GetSerializedSize(self);
-    }
-    pub fn GetSerializedData(self: *ID3D12RootSignature1, pData: ?*anyopaque, Size_: usize) HRESULT {
-        return self.lpVtbl.GetSerializedData(self, pData, Size_);
-    }
-};
 pub const ID3D12RootSignatureDeserializer = extern struct {
     lpVtbl: *const Vtbl,
     pub const Vtbl = extern struct {
@@ -220552,31 +219692,6 @@ pub const ID3D12RootSignatureDeserializer = extern struct {
     }
     pub fn GetRootSignatureDesc(self: *ID3D12RootSignatureDeserializer) [*c]D3D12_ROOT_SIGNATURE_DESC {
         return self.lpVtbl.GetRootSignatureDesc(self);
-    }
-};
-pub const ID3D12RuntimeValidationControl = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3D12RuntimeValidationControl, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3D12RuntimeValidationControl) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3D12RuntimeValidationControl) callconv(.winapi) u32,
-        DisableFailuresFromStricterValidationInAppLocalRuntime: *const fn (self: *ID3D12RuntimeValidationControl, bDisable: BOOL) callconv(.winapi) void,
-        FailuresFromStricterValidationInAppLocalRuntimeDisabled: *const fn (self: *ID3D12RuntimeValidationControl) callconv(.winapi) BOOL,
-    };
-    pub fn QueryInterface(self: *ID3D12RuntimeValidationControl, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3D12RuntimeValidationControl) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3D12RuntimeValidationControl) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn DisableFailuresFromStricterValidationInAppLocalRuntime(self: *ID3D12RuntimeValidationControl, bDisable: BOOL) void {
-        return self.lpVtbl.DisableFailuresFromStricterValidationInAppLocalRuntime(self, bDisable);
-    }
-    pub fn FailuresFromStricterValidationInAppLocalRuntimeDisabled(self: *ID3D12RuntimeValidationControl) BOOL {
-        return self.lpVtbl.FailuresFromStricterValidationInAppLocalRuntimeDisabled(self);
     }
 };
 pub const ID3D12SDKConfiguration = extern struct {
@@ -220932,72 +220047,6 @@ pub const ID3D12StateObject = extern struct {
     }
     pub fn GetDevice(self: *ID3D12StateObject, riid: [*c]const GUID, ppvDevice: [*c]?*anyopaque) HRESULT {
         return self.lpVtbl.GetDevice(self, riid, ppvDevice);
-    }
-};
-pub const ID3D12StateObjectDatabase = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3D12StateObjectDatabase, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3D12StateObjectDatabase) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3D12StateObjectDatabase) callconv(.winapi) u32,
-        SetApplicationDesc: *const fn (self: *ID3D12StateObjectDatabase, pApplicationDesc: [*c]const D3D12_APPLICATION_DESC) callconv(.winapi) HRESULT,
-        GetApplicationDesc: *const fn (self: *ID3D12StateObjectDatabase, CallbackFunc: D3D12ApplicationDescFunc, pContext: ?*anyopaque) callconv(.winapi) HRESULT,
-        StorePipelineStateDesc: *const fn (self: *ID3D12StateObjectDatabase, pKey: ?*const anyopaque, KeySize: u32, Version: u32, pDesc: [*c]const D3D12_PIPELINE_STATE_STREAM_DESC) callconv(.winapi) HRESULT,
-        FindPipelineStateDesc: *const fn (self: *ID3D12StateObjectDatabase, pKey: ?*const anyopaque, KeySize: u32, CallbackFunc: D3D12PipelineStateFunc, pContext: ?*anyopaque) callconv(.winapi) HRESULT,
-        StoreStateObjectDesc: *const fn (self: *ID3D12StateObjectDatabase, pKey: ?*const anyopaque, KeySize: u32, Version: u32, pDesc: [*c]const D3D12_STATE_OBJECT_DESC, pStateObjectToGrowFromKey: ?*const anyopaque, StateObjectToGrowFromKeySize: u32) callconv(.winapi) HRESULT,
-        FindStateObjectDesc: *const fn (self: *ID3D12StateObjectDatabase, pKey: ?*const anyopaque, KeySize: u32, CallbackFunc: D3D12StateObjectFunc, pContext: ?*anyopaque) callconv(.winapi) HRESULT,
-        FindObjectVersion: *const fn (self: *ID3D12StateObjectDatabase, pKey: ?*const anyopaque, KeySize: u32, pVersion: [*c]u32) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3D12StateObjectDatabase, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3D12StateObjectDatabase) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3D12StateObjectDatabase) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn SetApplicationDesc(self: *ID3D12StateObjectDatabase, pApplicationDesc: [*c]const D3D12_APPLICATION_DESC) HRESULT {
-        return self.lpVtbl.SetApplicationDesc(self, pApplicationDesc);
-    }
-    pub fn GetApplicationDesc(self: *ID3D12StateObjectDatabase, CallbackFunc: D3D12ApplicationDescFunc, pContext: ?*anyopaque) HRESULT {
-        return self.lpVtbl.GetApplicationDesc(self, CallbackFunc, pContext);
-    }
-    pub fn StorePipelineStateDesc(self: *ID3D12StateObjectDatabase, pKey: ?*const anyopaque, KeySize: u32, Version: u32, pDesc: [*c]const D3D12_PIPELINE_STATE_STREAM_DESC) HRESULT {
-        return self.lpVtbl.StorePipelineStateDesc(self, pKey, KeySize, Version, pDesc);
-    }
-    pub fn FindPipelineStateDesc(self: *ID3D12StateObjectDatabase, pKey: ?*const anyopaque, KeySize: u32, CallbackFunc: D3D12PipelineStateFunc, pContext: ?*anyopaque) HRESULT {
-        return self.lpVtbl.FindPipelineStateDesc(self, pKey, KeySize, CallbackFunc, pContext);
-    }
-    pub fn StoreStateObjectDesc(self: *ID3D12StateObjectDatabase, pKey: ?*const anyopaque, KeySize: u32, Version: u32, pDesc: [*c]const D3D12_STATE_OBJECT_DESC, pStateObjectToGrowFromKey: ?*const anyopaque, StateObjectToGrowFromKeySize: u32) HRESULT {
-        return self.lpVtbl.StoreStateObjectDesc(self, pKey, KeySize, Version, pDesc, pStateObjectToGrowFromKey, StateObjectToGrowFromKeySize);
-    }
-    pub fn FindStateObjectDesc(self: *ID3D12StateObjectDatabase, pKey: ?*const anyopaque, KeySize: u32, CallbackFunc: D3D12StateObjectFunc, pContext: ?*anyopaque) HRESULT {
-        return self.lpVtbl.FindStateObjectDesc(self, pKey, KeySize, CallbackFunc, pContext);
-    }
-    pub fn FindObjectVersion(self: *ID3D12StateObjectDatabase, pKey: ?*const anyopaque, KeySize: u32, pVersion: [*c]u32) HRESULT {
-        return self.lpVtbl.FindObjectVersion(self, pKey, KeySize, pVersion);
-    }
-};
-pub const ID3D12StateObjectDatabaseFactory = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3D12StateObjectDatabaseFactory, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3D12StateObjectDatabaseFactory) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3D12StateObjectDatabaseFactory) callconv(.winapi) u32,
-        CreateStateObjectDatabaseFromFile: *const fn (self: *ID3D12StateObjectDatabaseFactory, pDatabaseFile: PWSTR, flags: i32, riid: [*c]const GUID, ppvStateObjectDatabase: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3D12StateObjectDatabaseFactory, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3D12StateObjectDatabaseFactory) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3D12StateObjectDatabaseFactory) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn CreateStateObjectDatabaseFromFile(self: *ID3D12StateObjectDatabaseFactory, pDatabaseFile: PWSTR, flags: i32, riid: [*c]const GUID, ppvStateObjectDatabase: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateStateObjectDatabaseFromFile(self, pDatabaseFile, flags, riid, ppvStateObjectDatabase);
     }
 };
 pub const ID3D12StateObjectProperties = extern struct {
@@ -223834,220 +222883,6 @@ pub const ID3DInclude = extern struct {
     }
     pub fn Close(self: *ID3DInclude, pData: ?*const anyopaque) HRESULT {
         return self.lpVtbl.Close(self, pData);
-    }
-};
-pub const ID3DShaderCacheApplication = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3DShaderCacheApplication, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3DShaderCacheApplication) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3DShaderCacheApplication) callconv(.winapi) u32,
-        GetExePath: *const fn (self: *ID3DShaderCacheApplication, pExePath: [*c][*c]const u16) callconv(.winapi) HRESULT,
-        GetDesc: *const fn (self: *ID3DShaderCacheApplication, pApplicationDesc: [*c]D3D_SHADER_CACHE_APPLICATION_DESC) callconv(.winapi) HRESULT,
-        RegisterComponent: *const fn (self: *ID3DShaderCacheApplication, pName: PWSTR, pStateObjectDBPath: PWSTR, NumPSDB: u32, pPSDBs: [*c]const D3D_SHADER_CACHE_PSDB_PROPERTIES, riid: [*c]const GUID, ppvComponent: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        RemoveComponent: *const fn (self: *ID3DShaderCacheApplication, pComponent: [*c]ID3DShaderCacheComponent) callconv(.winapi) HRESULT,
-        GetComponentCount: *const fn (self: *ID3DShaderCacheApplication) callconv(.winapi) u32,
-        GetComponent: *const fn (self: *ID3DShaderCacheApplication, index: u32, riid: [*c]const GUID, ppvComponent: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        GetPrecompileTargetCount: *const fn (self: *ID3DShaderCacheApplication, flags: i32) callconv(.winapi) u32,
-        GetPrecompileTargets: *const fn (self: *ID3DShaderCacheApplication, ArraySize: u32, pArray: [*c]D3D_SHADER_CACHE_COMPILER_PROPERTIES, flags: i32) callconv(.winapi) HRESULT,
-        GetInstallerName: *const fn (self: *ID3DShaderCacheApplication, pInstallerName: [*c][*c]const u16) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3DShaderCacheApplication, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3DShaderCacheApplication) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3DShaderCacheApplication) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn GetExePath(self: *ID3DShaderCacheApplication, pExePath: [*c][*c]const u16) HRESULT {
-        return self.lpVtbl.GetExePath(self, pExePath);
-    }
-    pub fn GetDesc(self: *ID3DShaderCacheApplication, pApplicationDesc: [*c]D3D_SHADER_CACHE_APPLICATION_DESC) HRESULT {
-        return self.lpVtbl.GetDesc(self, pApplicationDesc);
-    }
-    pub fn RegisterComponent(self: *ID3DShaderCacheApplication, pName: PWSTR, pStateObjectDBPath: PWSTR, NumPSDB: u32, pPSDBs: [*c]const D3D_SHADER_CACHE_PSDB_PROPERTIES, riid: [*c]const GUID, ppvComponent: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.RegisterComponent(self, pName, pStateObjectDBPath, NumPSDB, pPSDBs, riid, ppvComponent);
-    }
-    pub fn RemoveComponent(self: *ID3DShaderCacheApplication, pComponent: [*c]ID3DShaderCacheComponent) HRESULT {
-        return self.lpVtbl.RemoveComponent(self, pComponent);
-    }
-    pub fn GetComponentCount(self: *ID3DShaderCacheApplication) u32 {
-        return self.lpVtbl.GetComponentCount(self);
-    }
-    pub fn GetComponent(self: *ID3DShaderCacheApplication, index: u32, riid: [*c]const GUID, ppvComponent: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.GetComponent(self, index, riid, ppvComponent);
-    }
-    pub fn GetPrecompileTargetCount(self: *ID3DShaderCacheApplication, flags: i32) u32 {
-        return self.lpVtbl.GetPrecompileTargetCount(self, flags);
-    }
-    pub fn GetPrecompileTargets(self: *ID3DShaderCacheApplication, ArraySize: u32, pArray: [*c]D3D_SHADER_CACHE_COMPILER_PROPERTIES, flags: i32) HRESULT {
-        return self.lpVtbl.GetPrecompileTargets(self, ArraySize, pArray, flags);
-    }
-    pub fn GetInstallerName(self: *ID3DShaderCacheApplication, pInstallerName: [*c][*c]const u16) HRESULT {
-        return self.lpVtbl.GetInstallerName(self, pInstallerName);
-    }
-};
-pub const ID3DShaderCacheComponent = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3DShaderCacheComponent, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3DShaderCacheComponent) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3DShaderCacheComponent) callconv(.winapi) u32,
-        GetComponentName: *const fn (self: *ID3DShaderCacheComponent, pName: [*c][*c]const u16) callconv(.winapi) HRESULT,
-        GetStateObjectDatabasePath: *const fn (self: *ID3DShaderCacheComponent, pPath: [*c][*c]const u16) callconv(.winapi) HRESULT,
-        GetPrecompiledCachePath: *const fn (self: *ID3DShaderCacheComponent, pAdapterFamily: PWSTR, pPath: [*c][*c]const u16) callconv(.winapi) HRESULT,
-        GetPrecompiledShaderDatabaseCount: *const fn (self: *ID3DShaderCacheComponent) callconv(.winapi) u32,
-        GetPrecompiledShaderDatabases: *const fn (self: *ID3DShaderCacheComponent, ArraySize: u32, pPSDBs: [*c]D3D_SHADER_CACHE_PSDB_PROPERTIES) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3DShaderCacheComponent, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3DShaderCacheComponent) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3DShaderCacheComponent) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn GetComponentName(self: *ID3DShaderCacheComponent, pName: [*c][*c]const u16) HRESULT {
-        return self.lpVtbl.GetComponentName(self, pName);
-    }
-    pub fn GetStateObjectDatabasePath(self: *ID3DShaderCacheComponent, pPath: [*c][*c]const u16) HRESULT {
-        return self.lpVtbl.GetStateObjectDatabasePath(self, pPath);
-    }
-    pub fn GetPrecompiledCachePath(self: *ID3DShaderCacheComponent, pAdapterFamily: PWSTR, pPath: [*c][*c]const u16) HRESULT {
-        return self.lpVtbl.GetPrecompiledCachePath(self, pAdapterFamily, pPath);
-    }
-    pub fn GetPrecompiledShaderDatabaseCount(self: *ID3DShaderCacheComponent) u32 {
-        return self.lpVtbl.GetPrecompiledShaderDatabaseCount(self);
-    }
-    pub fn GetPrecompiledShaderDatabases(self: *ID3DShaderCacheComponent, ArraySize: u32, pPSDBs: [*c]D3D_SHADER_CACHE_PSDB_PROPERTIES) HRESULT {
-        return self.lpVtbl.GetPrecompiledShaderDatabases(self, ArraySize, pPSDBs);
-    }
-};
-pub const ID3DShaderCacheExplorer = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3DShaderCacheExplorer, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3DShaderCacheExplorer) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3DShaderCacheExplorer) callconv(.winapi) u32,
-        GetApplicationFromExePath: *const fn (self: *ID3DShaderCacheExplorer, pFullExePath: PWSTR, riid: [*c]const GUID, ppvApp: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3DShaderCacheExplorer, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3DShaderCacheExplorer) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3DShaderCacheExplorer) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn GetApplicationFromExePath(self: *ID3DShaderCacheExplorer, pFullExePath: PWSTR, riid: [*c]const GUID, ppvApp: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.GetApplicationFromExePath(self, pFullExePath, riid, ppvApp);
-    }
-};
-pub const ID3DShaderCacheInstaller = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3DShaderCacheInstaller, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3DShaderCacheInstaller) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3DShaderCacheInstaller) callconv(.winapi) u32,
-        RegisterDriverUpdateListener: *const fn (self: *ID3DShaderCacheInstaller) callconv(.winapi) HRESULT,
-        UnregisterDriverUpdateListener: *const fn (self: *ID3DShaderCacheInstaller) callconv(.winapi) HRESULT,
-        RegisterServiceDriverUpdateTrigger: *const fn (self: *ID3DShaderCacheInstaller, hServiceHandle: SC_HANDLE) callconv(.winapi) HRESULT,
-        UnregisterServiceDriverUpdateTrigger: *const fn (self: *ID3DShaderCacheInstaller, hServiceHandle: SC_HANDLE) callconv(.winapi) HRESULT,
-        RegisterApplication: *const fn (self: *ID3DShaderCacheInstaller, pExePath: PWSTR, pApplicationDesc: [*c]const D3D_SHADER_CACHE_APPLICATION_DESC, riid: [*c]const GUID, ppvApp: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        RemoveApplication: *const fn (self: *ID3DShaderCacheInstaller, pApplication: [*c]ID3DShaderCacheApplication) callconv(.winapi) HRESULT,
-        GetApplicationCount: *const fn (self: *ID3DShaderCacheInstaller) callconv(.winapi) u32,
-        GetApplication: *const fn (self: *ID3DShaderCacheInstaller, index: u32, riid: [*c]const GUID, ppvApp: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        ClearAllState: *const fn (self: *ID3DShaderCacheInstaller) callconv(.winapi) HRESULT,
-        GetMaxPrecompileTargetCount: *const fn (self: *ID3DShaderCacheInstaller) callconv(.winapi) u32,
-        GetPrecompileTargets: *const fn (self: *ID3DShaderCacheInstaller, pApplicationDesc: [*c]const D3D_SHADER_CACHE_APPLICATION_DESC, pArraySize: [*c]u32, pArray: [*c]D3D_SHADER_CACHE_COMPILER_PROPERTIES, flags: i32) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3DShaderCacheInstaller, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3DShaderCacheInstaller) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3DShaderCacheInstaller) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn RegisterDriverUpdateListener(self: *ID3DShaderCacheInstaller) HRESULT {
-        return self.lpVtbl.RegisterDriverUpdateListener(self);
-    }
-    pub fn UnregisterDriverUpdateListener(self: *ID3DShaderCacheInstaller) HRESULT {
-        return self.lpVtbl.UnregisterDriverUpdateListener(self);
-    }
-    pub fn RegisterServiceDriverUpdateTrigger(self: *ID3DShaderCacheInstaller, hServiceHandle: SC_HANDLE) HRESULT {
-        return self.lpVtbl.RegisterServiceDriverUpdateTrigger(self, hServiceHandle);
-    }
-    pub fn UnregisterServiceDriverUpdateTrigger(self: *ID3DShaderCacheInstaller, hServiceHandle: SC_HANDLE) HRESULT {
-        return self.lpVtbl.UnregisterServiceDriverUpdateTrigger(self, hServiceHandle);
-    }
-    pub fn RegisterApplication(self: *ID3DShaderCacheInstaller, pExePath: PWSTR, pApplicationDesc: [*c]const D3D_SHADER_CACHE_APPLICATION_DESC, riid: [*c]const GUID, ppvApp: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.RegisterApplication(self, pExePath, pApplicationDesc, riid, ppvApp);
-    }
-    pub fn RemoveApplication(self: *ID3DShaderCacheInstaller, pApplication: [*c]ID3DShaderCacheApplication) HRESULT {
-        return self.lpVtbl.RemoveApplication(self, pApplication);
-    }
-    pub fn GetApplicationCount(self: *ID3DShaderCacheInstaller) u32 {
-        return self.lpVtbl.GetApplicationCount(self);
-    }
-    pub fn GetApplication(self: *ID3DShaderCacheInstaller, index: u32, riid: [*c]const GUID, ppvApp: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.GetApplication(self, index, riid, ppvApp);
-    }
-    pub fn ClearAllState(self: *ID3DShaderCacheInstaller) HRESULT {
-        return self.lpVtbl.ClearAllState(self);
-    }
-    pub fn GetMaxPrecompileTargetCount(self: *ID3DShaderCacheInstaller) u32 {
-        return self.lpVtbl.GetMaxPrecompileTargetCount(self);
-    }
-    pub fn GetPrecompileTargets(self: *ID3DShaderCacheInstaller, pApplicationDesc: [*c]const D3D_SHADER_CACHE_APPLICATION_DESC, pArraySize: [*c]u32, pArray: [*c]D3D_SHADER_CACHE_COMPILER_PROPERTIES, flags: i32) HRESULT {
-        return self.lpVtbl.GetPrecompileTargets(self, pApplicationDesc, pArraySize, pArray, flags);
-    }
-};
-pub const ID3DShaderCacheInstallerClient = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        GetInstallerName: *const fn (self: *ID3DShaderCacheInstallerClient, pNameLength: [*c]usize, pName: PWSTR) callconv(.winapi) HRESULT,
-        GetInstallerScope: *const fn (self: *ID3DShaderCacheInstallerClient) callconv(.winapi) i32,
-        HandleDriverUpdate: *const fn (self: *ID3DShaderCacheInstallerClient, pInstaller: [*c]ID3DShaderCacheInstaller) callconv(.winapi) HRESULT,
-    };
-    pub fn GetInstallerName(self: *ID3DShaderCacheInstallerClient, pNameLength: [*c]usize, pName: PWSTR) HRESULT {
-        return self.lpVtbl.GetInstallerName(self, pNameLength, pName);
-    }
-    pub fn GetInstallerScope(self: *ID3DShaderCacheInstallerClient) i32 {
-        return self.lpVtbl.GetInstallerScope(self);
-    }
-    pub fn HandleDriverUpdate(self: *ID3DShaderCacheInstallerClient, pInstaller: [*c]ID3DShaderCacheInstaller) HRESULT {
-        return self.lpVtbl.HandleDriverUpdate(self, pInstaller);
-    }
-};
-pub const ID3DShaderCacheInstallerFactory = extern struct {
-    lpVtbl: *const Vtbl,
-    pub const Vtbl = extern struct {
-        QueryInterface: *const fn (self: *ID3DShaderCacheInstallerFactory, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        AddRef: *const fn (self: *ID3DShaderCacheInstallerFactory) callconv(.winapi) u32,
-        Release: *const fn (self: *ID3DShaderCacheInstallerFactory) callconv(.winapi) u32,
-        CreateInstaller: *const fn (self: *ID3DShaderCacheInstallerFactory, pClient: [*c]ID3DShaderCacheInstallerClient, riid: [*c]const GUID, ppvInstaller: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-        CreateExplorer: *const fn (self: *ID3DShaderCacheInstallerFactory, pUnknown: [*c]IUnknown, riid: [*c]const GUID, ppvExplorer: [*c]?*anyopaque) callconv(.winapi) HRESULT,
-    };
-    pub fn QueryInterface(self: *ID3DShaderCacheInstallerFactory, riid: [*c]const GUID, ppvObject: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.QueryInterface(self, riid, ppvObject);
-    }
-    pub fn AddRef(self: *ID3DShaderCacheInstallerFactory) u32 {
-        return self.lpVtbl.AddRef(self);
-    }
-    pub fn Release(self: *ID3DShaderCacheInstallerFactory) u32 {
-        return self.lpVtbl.Release(self);
-    }
-    pub fn CreateInstaller(self: *ID3DShaderCacheInstallerFactory, pClient: [*c]ID3DShaderCacheInstallerClient, riid: [*c]const GUID, ppvInstaller: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateInstaller(self, pClient, riid, ppvInstaller);
-    }
-    pub fn CreateExplorer(self: *ID3DShaderCacheInstallerFactory, pUnknown: [*c]IUnknown, riid: [*c]const GUID, ppvExplorer: [*c]?*anyopaque) HRESULT {
-        return self.lpVtbl.CreateExplorer(self, pUnknown, riid, ppvExplorer);
     }
 };
 pub const ID3DUserDefinedAnnotation = extern struct {
@@ -607872,16 +606707,12 @@ pub const CLSID_D2D1UnPremultiply: GUID = .{ .Data1 = 4221224073, .Data2 = 44429
 pub const CLSID_D2D1Vignette: GUID = .{ .Data1 = 3222028478, .Data2 = 24167, .Data3 = 19619, .Data4 = .{ 149, 180, 244, 176, 44, 17, 81, 53 } };
 pub const CLSID_D2D1WhiteLevelAdjustment: GUID = .{ .Data1 = 1151453915, .Data2 = 27869, .Data3 = 18456, .Data4 = .{ 143, 244, 38, 193, 207, 233, 91, 219 } };
 pub const CLSID_D2D1YCbCr: GUID = .{ .Data1 = 2572172481, .Data2 = 26311, .Data3 = 17865, .Data4 = .{ 168, 117, 138, 216, 167, 145, 68, 1 } };
-pub const CLSID_D3D12ApplicationIdentity: GUID = .{ .Data1 = 148431336, .Data2 = 30118, .Data3 = 17063, .Data4 = .{ 191, 58, 208, 95, 229, 41, 196, 124 } };
 pub const CLSID_D3D12Debug: GUID = .{ .Data1 = 4063570667, .Data2 = 56708, .Data3 = 18942, .Data4 = .{ 185, 123, 169, 220, 253, 204, 27, 79 } };
 pub const CLSID_D3D12DeviceFactory: GUID = .{ .Data1 = 289956799, .Data2 = 50054, .Data3 = 19182, .Data4 = .{ 179, 157, 143, 11, 187, 6, 41, 85 } };
 pub const CLSID_D3D12DeviceRemovedExtendedData: GUID = .{ .Data1 = 1249229764, .Data2 = 40948, .Data3 = 19160, .Data4 = .{ 159, 24, 171, 174, 132, 220, 95, 242 } };
 pub const CLSID_D3D12DSRDeviceFactory: GUID = .{ .Data1 = 3144536702, .Data2 = 38057, .Data3 = 16806, .Data4 = .{ 159, 27, 19, 55, 114, 23, 36, 40 } };
-pub const CLSID_D3D12RuntimeValidationControl: GUID = .{ .Data1 = 3853860468, .Data2 = 16330, .Data3 = 18356, .Data4 = .{ 136, 185, 168, 180, 30, 248, 251, 115 } };
 pub const CLSID_D3D12SDKConfiguration: GUID = .{ .Data1 = 2094688970, .Data2 = 41022, .Data3 = 18888, .Data4 = .{ 148, 88, 3, 52, 210, 14, 7, 206 } };
-pub const CLSID_D3D12StateObjectFactory: GUID = .{ .Data1 = 1424083443, .Data2 = 4867, .Data3 = 16658, .Data4 = .{ 191, 142, 123, 242, 187, 96, 106, 115 } };
 pub const CLSID_D3D12Tools: GUID = .{ .Data1 = 3816953521, .Data2 = 15500, .Data3 = 18483, .Data4 = .{ 170, 9, 10, 6, 182, 93, 150, 200 } };
-pub const CLSID_D3DShaderCacheInstallerFactory: GUID = .{ .Data1 = 370760203, .Data2 = 24700, .Data3 = 16881, .Data4 = .{ 191, 3, 199, 105, 77, 96, 168, 212 } };
 pub const CLSID_DarwinAppPublisher: GUID = .{ .Data1 = 3486304160, .Data2 = 41602, .Data3 = 4561, .Data4 = .{ 144, 130, 0, 96, 8, 5, 147, 130 } };
 pub const CLSID_DataShapeProvider: GUID = .{ .Data1 = 877240776, .Data2 = 50540, .Data3 = 4560, .Data4 = .{ 173, 114, 0, 192, 79, 194, 152, 99 } };
 pub const CLSID_DebugFailureAnalysisBasic: GUID = .{ .Data1 = 3075403135, .Data2 = 7293, .Data3 = 19483, .Data4 = .{ 149, 159, 185, 109, 217, 23, 90, 164 } };
@@ -616367,7 +615198,7 @@ pub const D3D_FL9_3_REQ_TEXTURE2D_U_OR_V_DIMENSION: u32 = 4096;
 pub const D3D_FL9_3_REQ_TEXTURECUBE_DIMENSION: u32 = 4096;
 pub const D3D_FL9_3_SIMULTANEOUS_RENDER_TARGET_COUNT: u32 = 4;
 pub const D3D_GET_INST_OFFSETS_INCLUDE_NON_EXECUTABLE: u32 = 1;
-pub const D3D_HIGHEST_SHADER_MODEL: i32 = 106;
+pub const D3D_HIGHEST_SHADER_MODEL: i32 = 105;
 pub const D3D_INCLUDE_LOCAL: i32 = 0;
 pub const D3D_INCLUDE_SYSTEM: i32 = 1;
 pub const D3D_INTERPOLATION_CONSTANT: i32 = 1;
@@ -616525,9 +615356,6 @@ pub const D3D_ROOT_SIGNATURE_VERSION_1_0: i32 = 1;
 pub const D3D_ROOT_SIGNATURE_VERSION_1_1: i32 = 2;
 pub const D3D_ROOT_SIGNATURE_VERSION_1_2: i32 = 3;
 pub const D3D_SDK_VERSION: u32 = 32;
-pub const D3D_SHADER_CACHE_APP_REGISTRATION_SCOPE_SYSTEM: i32 = 1;
-pub const D3D_SHADER_CACHE_APP_REGISTRATION_SCOPE_USER: i32 = 0;
-pub const D3D_SHADER_CACHE_TARGET_FLAG_NONE: i32 = 0;
 pub const D3D_SHADER_FEATURE_11_1_DOUBLE_EXTENSIONS: u32 = 32;
 pub const D3D_SHADER_FEATURE_11_1_SHADER_EXTENSIONS: u32 = 64;
 pub const D3D_SHADER_FEATURE_64_UAVS: u32 = 8;
@@ -616563,7 +615391,6 @@ pub const D3D_SHADER_FEATURE_WRITEABLE_MSAA_TEXTURES: u32 = 1073741824;
 pub const D3D_SHADER_MODEL_5_1: i32 = 81;
 pub const D3D_SHADER_MODEL_6_0: i32 = 96;
 pub const D3D_SHADER_MODEL_6_1: i32 = 97;
-pub const D3D_SHADER_MODEL_6_10: i32 = 106;
 pub const D3D_SHADER_MODEL_6_2: i32 = 98;
 pub const D3D_SHADER_MODEL_6_3: i32 = 99;
 pub const D3D_SHADER_MODEL_6_4: i32 = 100;
@@ -620571,7 +619398,6 @@ pub const D3D12_APPLICATION_SPECIFIC_DRIVER_BLOB_NOT_SPECIFIED: i32 = 4;
 pub const D3D12_APPLICATION_SPECIFIC_DRIVER_BLOB_UNKNOWN: i32 = 1;
 pub const D3D12_APPLICATION_SPECIFIC_DRIVER_BLOB_USED: i32 = 2;
 pub const D3D12_ARRAY_AXIS_ADDRESS_RANGE_BIT_COUNT: u32 = 9;
-pub const D3D12_AS_TGSM_BYTES_MINIMUM_SUPPORT: u32 = 32768;
 pub const D3D12_AUTO_BREADCRUMB_OP_ATOMICCOPYBUFFERUINT: i32 = 23;
 pub const D3D12_AUTO_BREADCRUMB_OP_ATOMICCOPYBUFFERUINT64: i32 = 24;
 pub const D3D12_AUTO_BREADCRUMB_OP_BARRIER: i32 = 45;
@@ -620776,32 +619602,11 @@ pub const D3D12_COMMAND_LIST_TYPE_VIDEO_DECODE: i32 = 4;
 pub const D3D12_COMMAND_LIST_TYPE_VIDEO_ENCODE: i32 = 6;
 pub const D3D12_COMMAND_LIST_TYPE_VIDEO_PROCESS: i32 = 5;
 pub const D3D12_COMMAND_POOL_FLAG_NONE: i32 = 0;
-pub const D3D12_COMMAND_QUEUE_FLAG_ALLOW_DYNAMIC_PRIORITY: i32 = 2;
 pub const D3D12_COMMAND_QUEUE_FLAG_DISABLE_GPU_TIMEOUT: i32 = 1;
 pub const D3D12_COMMAND_QUEUE_FLAG_NONE: i32 = 0;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_DEFAULT: i32 = 1;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_HARD_REALTIME: i32 = 32;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_IDLE: i32 = 0;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_NORMAL_0: i32 = 2;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_SOFT_REALTIME_0: i32 = 18;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_SOFT_REALTIME_1: i32 = 19;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_SOFT_REALTIME_10: i32 = 28;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_SOFT_REALTIME_11: i32 = 29;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_SOFT_REALTIME_12: i32 = 30;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_SOFT_REALTIME_13: i32 = 31;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_SOFT_REALTIME_2: i32 = 20;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_SOFT_REALTIME_3: i32 = 21;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_SOFT_REALTIME_4: i32 = 22;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_SOFT_REALTIME_5: i32 = 23;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_SOFT_REALTIME_6: i32 = 24;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_SOFT_REALTIME_7: i32 = 25;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_SOFT_REALTIME_8: i32 = 26;
-pub const D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY_SOFT_REALTIME_9: i32 = 27;
 pub const D3D12_COMMAND_QUEUE_PRIORITY_GLOBAL_REALTIME: i32 = 10000;
 pub const D3D12_COMMAND_QUEUE_PRIORITY_HIGH: i32 = 100;
 pub const D3D12_COMMAND_QUEUE_PRIORITY_NORMAL: i32 = 0;
-pub const D3D12_COMMAND_QUEUE_PROCESS_PRIORITY_HIGH: i32 = 1;
-pub const D3D12_COMMAND_QUEUE_PROCESS_PRIORITY_NORMAL: i32 = 0;
 pub const D3D12_COMMAND_RECORDER_FLAG_NONE: i32 = 0;
 pub const D3D12_COMMONSHADER_CONSTANT_BUFFER_API_SLOT_COUNT: u32 = 14;
 pub const D3D12_COMMONSHADER_CONSTANT_BUFFER_COMPONENT_BIT_COUNT: u32 = 32;
@@ -620847,15 +619652,6 @@ pub const D3D12_COMPARISON_FUNC_LESS_EQUAL: i32 = 4;
 pub const D3D12_COMPARISON_FUNC_NEVER: i32 = 1;
 pub const D3D12_COMPARISON_FUNC_NONE: i32 = 0;
 pub const D3D12_COMPARISON_FUNC_NOT_EQUAL: i32 = 6;
-pub const D3D12_COMPILER_VALUE_TYPE_DEBUG_PDB: i32 = 2;
-pub const D3D12_COMPILER_VALUE_TYPE_FLAGS_DEBUG_PDB: i32 = 4;
-pub const D3D12_COMPILER_VALUE_TYPE_FLAGS_METADATA: i32 = 2;
-pub const D3D12_COMPILER_VALUE_TYPE_FLAGS_NONE: i32 = 0;
-pub const D3D12_COMPILER_VALUE_TYPE_FLAGS_OBJECT_CODE: i32 = 1;
-pub const D3D12_COMPILER_VALUE_TYPE_FLAGS_PERFORMANCE_DATA: i32 = 8;
-pub const D3D12_COMPILER_VALUE_TYPE_METADATA: i32 = 1;
-pub const D3D12_COMPILER_VALUE_TYPE_OBJECT_CODE: i32 = 0;
-pub const D3D12_COMPILER_VALUE_TYPE_PERFORMANCE_DATA: i32 = 3;
 pub const D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF: i32 = 0;
 pub const D3D12_CONSERVATIVE_RASTERIZATION_MODE_ON: i32 = 1;
 pub const D3D12_CONSERVATIVE_RASTERIZATION_TIER_1: i32 = 1;
@@ -620911,7 +619707,6 @@ pub const D3D12_CS_4_X_THREAD_GROUP_MAX_X: u32 = 768;
 pub const D3D12_CS_4_X_THREAD_GROUP_MAX_Y: u32 = 768;
 pub const D3D12_CS_4_X_UAV_REGISTER_COUNT: u32 = 1;
 pub const D3D12_CS_DISPATCH_MAX_THREAD_GROUPS_PER_DIMENSION: u32 = 65535;
-pub const D3D12_CS_TGSM_BYTES_MINIMUM_SUPPORT: u32 = 32768;
 pub const D3D12_CS_TGSM_REGISTER_COUNT: u32 = 8192;
 pub const D3D12_CS_TGSM_REGISTER_READS_PER_INST: u32 = 1;
 pub const D3D12_CS_TGSM_RESOURCE_REGISTER_COMPONENTS: u32 = 1;
@@ -621114,7 +619909,6 @@ pub const D3D12_EXPORT_FLAG_NONE: i32 = 0;
 pub const D3D12_FEATURE_APPLICATION_SPECIFIC_DRIVER_STATE: i32 = 56;
 pub const D3D12_FEATURE_ARCHITECTURE: i32 = 1;
 pub const D3D12_FEATURE_ARCHITECTURE1: i32 = 16;
-pub const D3D12_FEATURE_BARRIER_LAYOUT: i32 = 64;
 pub const D3D12_FEATURE_BYTECODE_BYPASS_HASH_SUPPORTED: i32 = 57;
 pub const D3D12_FEATURE_COMMAND_QUEUE_PRIORITY: i32 = 20;
 pub const D3D12_FEATURE_CROSS_NODE: i32 = 25;
@@ -621133,7 +619927,6 @@ pub const D3D12_FEATURE_D3D12_OPTIONS19: i32 = 48;
 pub const D3D12_FEATURE_D3D12_OPTIONS2: i32 = 18;
 pub const D3D12_FEATURE_D3D12_OPTIONS20: i32 = 49;
 pub const D3D12_FEATURE_D3D12_OPTIONS21: i32 = 53;
-pub const D3D12_FEATURE_D3D12_OPTIONS22: i32 = 65;
 pub const D3D12_FEATURE_D3D12_OPTIONS3: i32 = 21;
 pub const D3D12_FEATURE_D3D12_OPTIONS4: i32 = 23;
 pub const D3D12_FEATURE_D3D12_OPTIONS5: i32 = 27;
@@ -621374,9 +620167,6 @@ pub const D3D12_GS_OUTPUT_ELEMENTS: u32 = 32;
 pub const D3D12_GS_OUTPUT_REGISTER_COMPONENT_BIT_COUNT: u32 = 32;
 pub const D3D12_GS_OUTPUT_REGISTER_COMPONENTS: u32 = 4;
 pub const D3D12_GS_OUTPUT_REGISTER_COUNT: u32 = 32;
-pub const D3D12_GUID_TEXTURE_LAYOUT_ROW_MAJOR_HEIGHT_ALIGNMENT: u32 = 4;
-pub const D3D12_GUID_TEXTURE_LAYOUT_ROW_MAJOR_PITCH_ALIGNMENT: u32 = 256;
-pub const D3D12_GUID_TEXTURE_LAYOUT_ROW_MAJOR_PLANE_ALIGNMENT: u32 = 4096;
 pub const D3D12_HEAP_FLAG_ALLOW_ALL_BUFFERS_AND_TEXTURES: i32 = 0;
 pub const D3D12_HEAP_FLAG_ALLOW_DISPLAY: i32 = 8;
 pub const D3D12_HEAP_FLAG_ALLOW_ONLY_BUFFERS: i32 = 192;
@@ -622020,7 +620810,6 @@ pub const D3D12_MESSAGE_ID_CREATEPLACEDRESOURCEONBUFFER_UNSUPPORTED: i32 = 1146;
 pub const D3D12_MESSAGE_ID_CREATEQUERY_HEAP_COPY_QUEUE_TIMESTAMPS_NOT_SUPPORTED: i32 = 1079;
 pub const D3D12_MESSAGE_ID_CREATEQUERY_HEAP_INVALID_PARAMETERS: i32 = 729;
 pub const D3D12_MESSAGE_ID_CREATEQUERY_HEAP_VIDEO_DECODE_STATISTICS_NOT_SUPPORTED: i32 = 978;
-pub const D3D12_MESSAGE_ID_CREATEQUERYHEAP_INVALID_FLAGS: i32 = 1443;
 pub const D3D12_MESSAGE_ID_CREATERASTERIZERSTATE_INVALID_CONSERVATIVERASTERMODE: i32 = 647;
 pub const D3D12_MESSAGE_ID_CREATERASTERIZERSTATE_INVALID_LINERASTERIZATIONMODE: i32 = 1379;
 pub const D3D12_MESSAGE_ID_CREATERASTERIZERSTATE_INVALIDCULLMODE: i32 = 96;
@@ -622096,11 +620885,10 @@ pub const D3D12_MESSAGE_ID_CREATEVERTEXSHADER_INVALIDCLASSLINKAGE: i32 = 277;
 pub const D3D12_MESSAGE_ID_CREATEVERTEXSHADER_INVALIDSHADERBYTECODE: i32 = 67;
 pub const D3D12_MESSAGE_ID_CREATEVERTEXSHADER_INVALIDSHADERTYPE: i32 = 68;
 pub const D3D12_MESSAGE_ID_CREATEVERTEXSHADER_OUTOFMEMORY: i32 = 66;
-pub const D3D12_MESSAGE_ID_D3D12_MESSAGES_END: i32 = 1467;
+pub const D3D12_MESSAGE_ID_D3D12_MESSAGES_END: i32 = 1442;
 pub const D3D12_MESSAGE_ID_DATA_STATIC_DESCRIPTOR_INVALID_DATA_CHANGE: i32 = 1002;
 pub const D3D12_MESSAGE_ID_DATA_STATIC_WHILE_SET_AT_EXECUTE_DESCRIPTOR_INVALID_DATA_CHANGE: i32 = 1003;
 pub const D3D12_MESSAGE_ID_DECODE_FRAME_INVALID_PARAMETERS: i32 = 988;
-pub const D3D12_MESSAGE_ID_DEGENERATE_SPLIT_BARRIER: i32 = 1466;
 pub const D3D12_MESSAGE_ID_DEPRECATED_API: i32 = 989;
 pub const D3D12_MESSAGE_ID_DEPTH_STENCIL_FORMAT_MISMATCH_PIPELINE_STATE: i32 = 615;
 pub const D3D12_MESSAGE_ID_DEPTH_STENCIL_SAMPLE_DESC_MISMATCH_PIPELINE_STATE: i32 = 616;
@@ -622267,7 +621055,6 @@ pub const D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_DESCRIPTOR_UNINITIALIZED: i32 = 
 pub const D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_INCOMPATIBLE_RESOURCE_STATE: i32 = 942;
 pub const D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_INCOMPATIBLE_TEXTURE_LAYOUT: i32 = 1358;
 pub const D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_INVALID_RESOURCE: i32 = 958;
-pub const D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_NON_UNIFORM_RESOURCE_INDEX: i32 = 1451;
 pub const D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_RESOURCE_ACCESS_OUT_OF_BOUNDS: i32 = 1005;
 pub const D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_RESOURCE_STATE_IMPRECISE: i32 = 1044;
 pub const D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_ROOT_ARGUMENT_UNINITIALIZED: i32 = 935;
@@ -622430,7 +621217,6 @@ pub const D3D12_MESSAGE_ID_RESOLVE_ENCODER_OUTPUT_METADATA_UNSUPPORTED_PARAMETER
 pub const D3D12_MESSAGE_ID_RESOLVE_MOTION_VECTOR_HEAP_INVALID_ARGUMENT: i32 = 1221;
 pub const D3D12_MESSAGE_ID_RESOLVE_QUERY_DATA_INVALID_PARAMETERS: i32 = 733;
 pub const D3D12_MESSAGE_ID_RESOLVE_QUERY_INVALID_QUERY_STATE: i32 = 1319;
-pub const D3D12_MESSAGE_ID_RESOLVEQUERYDATA_INVALID_QUERYHEAP: i32 = 1444;
 pub const D3D12_MESSAGE_ID_RESOLVESUBRESOURCE_INVALID_FORMAT: i32 = 878;
 pub const D3D12_MESSAGE_ID_RESOLVESUBRESOURCE_INVALID_SAMPLE_COUNT: i32 = 880;
 pub const D3D12_MESSAGE_ID_RESOLVESUBRESOURCE_INVALID_SUBRESOURCE_INDEX: i32 = 877;
@@ -622537,7 +621323,6 @@ pub const D3D12_MESSAGE_ID_SHADING_RATE_IMAGE_INCORRECT_SAMPLE_COUNT: i32 = 1241
 pub const D3D12_MESSAGE_ID_SHADING_RATE_IMAGE_INCORRECT_SAMPLE_QUALITY: i32 = 1242;
 pub const D3D12_MESSAGE_ID_SHADING_RATE_SOURCE_REQUIRES_DIMENSION_TEXTURE2D: i32 = 1339;
 pub const D3D12_MESSAGE_ID_STATIC_DESCRIPTOR_INVALID_DESCRIPTOR_CHANGE: i32 = 1001;
-pub const D3D12_MESSAGE_ID_STOREPIPELINE_CACHED_BLOB_DISABLED: i32 = 1442;
 pub const D3D12_MESSAGE_ID_STOREPIPELINE_DUPLICATENAME: i32 = 970;
 pub const D3D12_MESSAGE_ID_STOREPIPELINE_NONAME: i32 = 969;
 pub const D3D12_MESSAGE_ID_STRING_FROM_APPLICATION: i32 = 1;
@@ -622612,8 +621397,6 @@ pub const D3D12_MIP_LOD_BIAS_MAX: f32 = 15.99;
 pub const D3D12_MIP_LOD_BIAS_MIN: f32 = -16;
 pub const D3D12_MIP_LOD_FRACTIONAL_BIT_COUNT: u32 = 8;
 pub const D3D12_MIP_LOD_RANGE_BIT_COUNT: u32 = 8;
-pub const D3D12_MS_DISPATCH_MAX_THREAD_GROUPS_PER_GRID: u32 = 4194303;
-pub const D3D12_MS_TGSM_BYTES_MINIMUM_SUPPORT: u32 = 28672;
 pub const D3D12_MULTIPLE_FENCE_WAIT_FLAG_ALL: i32 = 0;
 pub const D3D12_MULTIPLE_FENCE_WAIT_FLAG_ANY: i32 = 1;
 pub const D3D12_MULTIPLE_FENCE_WAIT_FLAG_NONE: i32 = 0;
@@ -622633,7 +621416,6 @@ pub const D3D12_NONSAMPLE_FETCH_OUT_OF_RANGE_ACCESS_RESULT: u32 = 0;
 pub const D3D12_OS_RESERVED_REGISTER_SPACE_VALUES_END: u32 = 4294967295;
 pub const D3D12_OS_RESERVED_REGISTER_SPACE_VALUES_START: u32 = 4294967288;
 pub const D3D12_PACKED_TILE: u32 = 4294967295;
-pub const D3D12_PIPELINE_STATE_FLAG_DISABLE_CACHED_BLOB: i32 = 16;
 pub const D3D12_PIPELINE_STATE_FLAG_DYNAMIC_DEPTH_BIAS: i32 = 4;
 pub const D3D12_PIPELINE_STATE_FLAG_DYNAMIC_INDEX_BUFFER_STRIP_CUT: i32 = 8;
 pub const D3D12_PIPELINE_STATE_FLAG_NONE: i32 = 0;
@@ -622672,7 +621454,7 @@ pub const D3D12_PIXEL_ADDRESS_RANGE_BIT_COUNT: u32 = 15;
 pub const D3D12_PRE_SCISSOR_PIXEL_ADDRESS_RANGE_BIT_COUNT: u32 = 16;
 pub const D3D12_PREDICATION_OP_EQUAL_ZERO: i32 = 0;
 pub const D3D12_PREDICATION_OP_NOT_EQUAL_ZERO: i32 = 1;
-pub const D3D12_PREVIEW_SDK_VERSION: u32 = 719;
+pub const D3D12_PREVIEW_SDK_VERSION: u32 = 718;
 pub const D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE: i32 = 2;
 pub const D3D12_PRIMITIVE_TOPOLOGY_TYPE_PATCH: i32 = 4;
 pub const D3D12_PRIMITIVE_TOPOLOGY_TYPE_POINT: i32 = 1;
@@ -622713,8 +621495,6 @@ pub const D3D12_PS_OUTPUT_REGISTER_COMPONENT_BIT_COUNT: u32 = 32;
 pub const D3D12_PS_OUTPUT_REGISTER_COMPONENTS: u32 = 4;
 pub const D3D12_PS_OUTPUT_REGISTER_COUNT: u32 = 8;
 pub const D3D12_PS_PIXEL_CENTER_FRACTIONAL_COMPONENT: f32 = 0.5;
-pub const D3D12_QUERY_HEAP_FLAG_CPU_RESOLVE: i32 = 1;
-pub const D3D12_QUERY_HEAP_FLAG_NONE: i32 = 0;
 pub const D3D12_QUERY_HEAP_TYPE_COPY_QUEUE_TIMESTAMP: i32 = 5;
 pub const D3D12_QUERY_HEAP_TYPE_OCCLUSION: i32 = 0;
 pub const D3D12_QUERY_HEAP_TYPE_PIPELINE_STATISTICS: i32 = 2;
@@ -622982,7 +621762,7 @@ pub const D3D12_SAMPLER_FEEDBACK_TIER_NOT_SUPPORTED: i32 = 0;
 pub const D3D12_SAMPLER_FLAG_NON_NORMALIZED_COORDINATES: i32 = 2;
 pub const D3D12_SAMPLER_FLAG_NONE: i32 = 0;
 pub const D3D12_SAMPLER_FLAG_UINT_BORDER_COLOR: i32 = 1;
-pub const D3D12_SDK_VERSION: u32 = 619;
+pub const D3D12_SDK_VERSION: u32 = 617;
 pub const D3D12_SERIALIZED_DATA_APPLICATION_SPECIFIC_DRIVER_STATE: i32 = 1;
 pub const D3D12_SERIALIZED_DATA_RAYTRACING_ACCELERATION_STRUCTURE: i32 = 0;
 pub const D3D12_SERIALIZED_RAYTRACING_ACCELERATION_STRUCTURE_HEADER_POSTAMBLE_TYPE_BLOCKS: i32 = -1;
@@ -623095,7 +621875,6 @@ pub const D3D12_SRGB_TO_FLOAT_OFFSET: f32 = 0.055;
 pub const D3D12_SRGB_TO_FLOAT_THRESHOLD: f32 = 0.04045;
 pub const D3D12_SRGB_TO_FLOAT_TOLERANCE_IN_ULP: f32 = 0.5;
 pub const D3D12_SRV_DIMENSION_BUFFER: i32 = 1;
-pub const D3D12_SRV_DIMENSION_BUFFER_BYTE_OFFSET: i32 = 12;
 pub const D3D12_SRV_DIMENSION_RAYTRACING_ACCELERATION_STRUCTURE: i32 = 11;
 pub const D3D12_SRV_DIMENSION_TEXTURE1D: i32 = 2;
 pub const D3D12_SRV_DIMENSION_TEXTURE1DARRAY: i32 = 3;
@@ -623116,8 +621895,6 @@ pub const D3D12_STANDARD_PIXEL_ELEMENT_COUNT: u32 = 32;
 pub const D3D12_STANDARD_VECTOR_SIZE: u32 = 4;
 pub const D3D12_STANDARD_VERTEX_ELEMENT_COUNT: u32 = 32;
 pub const D3D12_STANDARD_VERTEX_TOTAL_COMPONENT_COUNT: u32 = 64;
-pub const D3D12_STATE_OBJECT_DATABASE_FLAG_NONE: i32 = 0;
-pub const D3D12_STATE_OBJECT_DATABASE_FLAG_READ_ONLY: i32 = 1;
 pub const D3D12_STATE_OBJECT_FLAG_ALLOW_EXTERNAL_DEPENDENCIES_ON_LOCAL_DEFINITIONS: i32 = 2;
 pub const D3D12_STATE_OBJECT_FLAG_ALLOW_LOCAL_DEPENDENCIES_ON_EXTERNAL_DEFINITIONS: i32 = 1;
 pub const D3D12_STATE_OBJECT_FLAG_ALLOW_STATE_OBJECT_ADDITIONS: i32 = 4;
@@ -623126,7 +621903,7 @@ pub const D3D12_STATE_OBJECT_TYPE_COLLECTION: i32 = 0;
 pub const D3D12_STATE_OBJECT_TYPE_EXECUTABLE: i32 = 4;
 pub const D3D12_STATE_OBJECT_TYPE_RAYTRACING_PIPELINE: i32 = 3;
 pub const D3D12_STATE_SUBOBJECT_TYPE_BLEND: i32 = 15;
-pub const D3D12_STATE_SUBOBJECT_TYPE_COMPILER_EXISTING_COLLECTION: i32 = 33;
+pub const D3D12_STATE_SUBOBJECT_TYPE_COMPILER_EXISITING_COLLECTION: i32 = 33;
 pub const D3D12_STATE_SUBOBJECT_TYPE_DEPTH_STENCIL: i32 = 18;
 pub const D3D12_STATE_SUBOBJECT_TYPE_DEPTH_STENCIL_FORMAT: i32 = 23;
 pub const D3D12_STATE_SUBOBJECT_TYPE_DEPTH_STENCIL1: i32 = 27;
@@ -623134,7 +621911,6 @@ pub const D3D12_STATE_SUBOBJECT_TYPE_DEPTH_STENCIL2: i32 = 30;
 pub const D3D12_STATE_SUBOBJECT_TYPE_DXIL_LIBRARY: i32 = 5;
 pub const D3D12_STATE_SUBOBJECT_TYPE_DXIL_SUBOBJECT_TO_EXPORTS_ASSOCIATION: i32 = 8;
 pub const D3D12_STATE_SUBOBJECT_TYPE_EXISTING_COLLECTION: i32 = 6;
-pub const D3D12_STATE_SUBOBJECT_TYPE_EXISTING_COLLECTION_BY_KEY: i32 = 36;
 pub const D3D12_STATE_SUBOBJECT_TYPE_FLAGS: i32 = 26;
 pub const D3D12_STATE_SUBOBJECT_TYPE_GENERIC_PROGRAM: i32 = 29;
 pub const D3D12_STATE_SUBOBJECT_TYPE_GLOBAL_ROOT_SIGNATURE: i32 = 1;
@@ -623144,7 +621920,7 @@ pub const D3D12_STATE_SUBOBJECT_TYPE_IB_STRIP_CUT_VALUE: i32 = 20;
 pub const D3D12_STATE_SUBOBJECT_TYPE_INPUT_LAYOUT: i32 = 19;
 pub const D3D12_STATE_SUBOBJECT_TYPE_LOCAL_ROOT_SIGNATURE: i32 = 2;
 pub const D3D12_STATE_SUBOBJECT_TYPE_LOCAL_SERIALIZED_ROOT_SIGNATURE: i32 = 32;
-pub const D3D12_STATE_SUBOBJECT_TYPE_MAX_VALID: i32 = 37;
+pub const D3D12_STATE_SUBOBJECT_TYPE_MAX_VALID: i32 = 34;
 pub const D3D12_STATE_SUBOBJECT_TYPE_NODE_MASK: i32 = 3;
 pub const D3D12_STATE_SUBOBJECT_TYPE_PRIMITIVE_TOPOLOGY: i32 = 21;
 pub const D3D12_STATE_SUBOBJECT_TYPE_RASTERIZER: i32 = 17;
@@ -623223,13 +621999,8 @@ pub const D3D12_TRACKED_WORKLOAD_MAX_INSTANCES: u32 = 32;
 pub const D3D12_TRI_STATE_FALSE: i32 = 0;
 pub const D3D12_TRI_STATE_TRUE: i32 = 1;
 pub const D3D12_TRI_STATE_UNKNOWN: i32 = -1;
-pub const D3D12_TRIM_NOTIFICATION_FLAG_NONE: i32 = 0;
-pub const D3D12_TRIM_NOTIFICATION_FLAG_PERIODIC_TRIM: i32 = 1;
-pub const D3D12_TRIM_NOTIFICATION_FLAG_RESTART_PERIODIC_TRIM: i32 = 2;
-pub const D3D12_TRIM_NOTIFICATION_FLAG_TRIM_TO_BUDGET: i32 = 4;
 pub const D3D12_UAV_COUNTER_PLACEMENT_ALIGNMENT: u32 = 4096;
 pub const D3D12_UAV_DIMENSION_BUFFER: i32 = 1;
-pub const D3D12_UAV_DIMENSION_BUFFER_BYTE_OFFSET: i32 = 9;
 pub const D3D12_UAV_DIMENSION_TEXTURE1D: i32 = 2;
 pub const D3D12_UAV_DIMENSION_TEXTURE1DARRAY: i32 = 3;
 pub const D3D12_UAV_DIMENSION_TEXTURE2D: i32 = 4;
@@ -623330,7 +622101,6 @@ pub const D3D12_VIDEO_ENCODER_AV1_FEATURE_FLAG_AUTO_SEGMENTATION: i32 = 65536;
 pub const D3D12_VIDEO_ENCODER_AV1_FEATURE_FLAG_CDEF_FILTERING: i32 = 4096;
 pub const D3D12_VIDEO_ENCODER_AV1_FEATURE_FLAG_CUSTOM_SEGMENTATION: i32 = 131072;
 pub const D3D12_VIDEO_ENCODER_AV1_FEATURE_FLAG_DELTA_LF_PARAMS: i32 = 33554432;
-pub const D3D12_VIDEO_ENCODER_AV1_FEATURE_FLAG_DISABLE_CDF_UPDATE_UNSUPPORTED: i32 = 67108864;
 pub const D3D12_VIDEO_ENCODER_AV1_FEATURE_FLAG_DUAL_FILTER: i32 = 64;
 pub const D3D12_VIDEO_ENCODER_AV1_FEATURE_FLAG_FILTER_INTRA: i32 = 2;
 pub const D3D12_VIDEO_ENCODER_AV1_FEATURE_FLAG_FORCED_INTEGER_MOTION_VECTORS: i32 = 256;
@@ -623537,8 +622307,6 @@ pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAG_INTRA_SMOOTHING_DISA
 pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAG_NONE: i32 = 0;
 pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAG_PERSISTENT_RICE_ADAPTATION: i32 = 16384;
 pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAG_SEPARATE_COLOUR_PLANE: i32 = 65536;
-pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAG_STRONG_INTRA_SMOOTHING_ENABLED: i32 = 262144;
-pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAG_TEMPORAL_MVP_ENABLED: i32 = 131072;
 pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAG_TRANSFORM_SKIP_CONTEXT: i32 = 256;
 pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAG_TRANSFORM_SKIP_ROTATION: i32 = 128;
 pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAG_USE_ASYMETRIC_MOTION_PARTITION: i32 = 16;
@@ -623592,10 +622360,6 @@ pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG_TRANSFORM_SK
 pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG1_NONE: i32 = 0;
 pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG1_SEPARATE_COLOUR_PLANE_REQUIRED: i32 = 2;
 pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG1_SEPARATE_COLOUR_PLANE_SUPPORT: i32 = 1;
-pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG1_STRONG_INTRA_SMOOTHING_ENABLED_REQUIRED: i32 = 32;
-pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG1_STRONG_INTRA_SMOOTHING_ENABLED_SUPPORT: i32 = 16;
-pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG1_TEMPORAL_MVP_ENABLED_REQUIRED: i32 = 8;
-pub const D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG1_TEMPORAL_MVP_ENABLED_SUPPORT: i32 = 4;
 pub const D3D12_VIDEO_ENCODER_CODEC_H264: i32 = 0;
 pub const D3D12_VIDEO_ENCODER_CODEC_HEVC: i32 = 1;
 pub const D3D12_VIDEO_ENCODER_COMPRESSED_BITSTREAM_NOTIFICATION_MODE_FULL_FRAME: i32 = 0;
@@ -623759,7 +622523,6 @@ pub const D3D12_VIDEO_ENCODER_SUBREGION_COMPRESSED_BITSTREAM_BUFFER_MODE_ARRAY_O
 pub const D3D12_VIDEO_ENCODER_SUBREGION_COMPRESSED_BITSTREAM_BUFFER_MODE_SINGLE_BUFFER: i32 = 1;
 pub const D3D12_VIDEO_ENCODER_SUPPORT_FLAG_FRAME_PSNR_METADATA_AVAILABLE: i32 = 2097152;
 pub const D3D12_VIDEO_ENCODER_SUPPORT_FLAG_GENERAL_SUPPORT_OK: i32 = 1;
-pub const D3D12_VIDEO_ENCODER_SUPPORT_FLAG_INTRA_REFRESH_NO_SUBREGION_LAYOUT_CONSTRAINTS_AVAILABLE: i32 = 16777216;
 pub const D3D12_VIDEO_ENCODER_SUPPORT_FLAG_MOTION_ESTIMATION_PRECISION_MODE_LIMIT_AVAILABLE: i32 = 4096;
 pub const D3D12_VIDEO_ENCODER_SUPPORT_FLAG_NONE: i32 = 0;
 pub const D3D12_VIDEO_ENCODER_SUPPORT_FLAG_PER_BLOCK_QP_MAP_METADATA_AVAILABLE: i32 = 65536;
@@ -623928,7 +622691,6 @@ pub const D3D12_WHQL_DRAWINDEXED_INDEX_COUNT_2_TO_EXP: u32 = 25;
 pub const D3D12_WORK_GRAPH_FLAG_INCLUDE_ALL_AVAILABLE_NODES: i32 = 1;
 pub const D3D12_WORK_GRAPH_FLAG_NONE: i32 = 0;
 pub const D3D12_WORK_GRAPHS_BACKING_MEMORY_ALIGNMENT_IN_BYTES: u32 = 8;
-pub const D3D12_WORK_GRAPHS_DISPATCH_MAX_THREAD_GROUPS_PER_GRID: u32 = 16777215;
 pub const D3D12_WORK_GRAPHS_MAX_NODE_DEPTH: u32 = 32;
 pub const D3D12_WORK_GRAPHS_TIER_1_0: i32 = 10;
 pub const D3D12_WORK_GRAPHS_TIER_NOT_SUPPORTED: i32 = 0;
@@ -623937,6 +622699,7 @@ pub const D3D12_WRITEBUFFERIMMEDIATE_MODE_MARKER_IN: i32 = 1;
 pub const D3D12_WRITEBUFFERIMMEDIATE_MODE_MARKER_OUT: i32 = 2;
 pub const D3D12ExperimentalShaderModels: GUID = .{ .Data1 = 1995790142, .Data2 = 61754, .Data3 = 16629, .Data4 = .{ 178, 151, 129, 206, 158, 24, 147, 63 } };
 pub const D3D12GPUUploadHeapsOnUnsupportedOS: GUID = .{ .Data1 = 1172066803, .Data2 = 30335, .Data3 = 17800, .Data4 = .{ 178, 6, 11, 170, 43, 22, 251, 174 } };
+pub const D3D12TiledResourceTier4: GUID = .{ .Data1 = 3385094751, .Data2 = 43034, .Data3 = 20310, .Data4 = .{ 140, 91, 197, 16, 57, 214, 148, 251 } };
 pub const D3D9_RESOURCE_PRIORITY_HIGH: u32 = 2684354560;
 pub const D3D9_RESOURCE_PRIORITY_LOW: u32 = 1342177280;
 pub const D3D9_RESOURCE_PRIORITY_MAXIMUM: u32 = 3355443200;
@@ -677908,17 +676671,10 @@ pub const IID_ID3D11VideoProcessorEnumerator1: GUID = .{ .Data1 = 1179785202, .D
 pub const IID_ID3D11VideoProcessorInputView: GUID = .{ .Data1 = 300702303, .Data2 = 20956, .Data3 = 18757, .Data4 = .{ 171, 52, 110, 140, 33, 48, 14, 165 } };
 pub const IID_ID3D11VideoProcessorOutputView: GUID = .{ .Data1 = 2689083486, .Data2 = 9641, .Data3 = 17703, .Data4 = .{ 189, 147, 214, 139, 104, 196, 66, 84 } };
 pub const IID_ID3D11View: GUID = .{ .Data1 = 2208109078, .Data2 = 47918, .Data3 = 16683, .Data4 = .{ 183, 244, 169, 219, 235, 224, 142, 209 } };
-pub const IID_ID3D12ApplicationIdentity: GUID = .{ .Data1 = 2195483781, .Data2 = 29307, .Data3 = 19085, .Data4 = .{ 145, 105, 219, 108, 227, 233, 117, 160 } };
 pub const IID_ID3D12CommandAllocator: GUID = .{ .Data1 = 1627578084, .Data2 = 44889, .Data3 = 19209, .Data4 = .{ 185, 153, 180, 77, 115, 240, 155, 36 } };
 pub const IID_ID3D12CommandList: GUID = .{ .Data1 = 1897322780, .Data2 = 59364, .Data3 = 18382, .Data4 = .{ 184, 198, 236, 129, 104, 244, 55, 229 } };
 pub const IID_ID3D12CommandQueue: GUID = .{ .Data1 = 248017062, .Data2 = 23934, .Data3 = 19490, .Data4 = .{ 140, 252, 91, 170, 224, 118, 22, 237 } };
-pub const IID_ID3D12CommandQueue1: GUID = .{ .Data1 = 977023333, .Data2 = 3815, .Data3 = 19342, .Data4 = .{ 160, 175, 99, 86, 180, 195, 187, 185 } };
 pub const IID_ID3D12CommandSignature: GUID = .{ .Data1 = 3278535036, .Data2 = 60544, .Data3 = 20234, .Data4 = .{ 137, 133, 167, 178, 71, 80, 130, 209 } };
-pub const IID_ID3D12Compiler: GUID = .{ .Data1 = 2353019922, .Data2 = 39227, .Data3 = 17795, .Data4 = .{ 128, 241, 104, 36, 19, 143, 166, 142 } };
-pub const IID_ID3D12CompilerCacheSession: GUID = .{ .Data1 = 1459938790, .Data2 = 1355, .Data3 = 18232, .Data4 = .{ 182, 97, 123, 13, 104, 216, 221, 226 } };
-pub const IID_ID3D12CompilerFactory: GUID = .{ .Data1 = 3253619545, .Data2 = 16217, .Data3 = 18341, .Data4 = .{ 155, 78, 168, 85, 200, 88, 168, 120 } };
-pub const IID_ID3D12CompilerFactoryChild: GUID = .{ .Data1 = 3771753504, .Data2 = 40753, .Data3 = 18408, .Data4 = .{ 174, 154, 221, 43, 162, 90, 192, 188 } };
-pub const IID_ID3D12CompilerStateObject: GUID = .{ .Data1 = 1501678756, .Data2 = 59566, .Data3 = 17610, .Data4 = .{ 155, 146, 79, 168, 111, 90, 58, 58 } };
 pub const IID_ID3D12Debug: GUID = .{ .Data1 = 876906679, .Data2 = 26694, .Data3 = 18251, .Data4 = .{ 185, 137, 240, 39, 68, 130, 69, 224 } };
 pub const IID_ID3D12Debug1: GUID = .{ .Data1 = 2952438986, .Data2 = 25598, .Data3 = 19854, .Data4 = .{ 184, 173, 21, 144, 0, 175, 67, 4 } };
 pub const IID_ID3D12Debug2: GUID = .{ .Data1 = 2477155780, .Data2 = 41906, .Data3 = 20061, .Data4 = .{ 182, 146, 162, 106, 225, 78, 51, 116 } };
@@ -677943,7 +676699,6 @@ pub const IID_ID3D12Device11: GUID = .{ .Data1 = 1409663812, .Data2 = 54359, .Da
 pub const IID_ID3D12Device12: GUID = .{ .Data1 = 1526056242, .Data2 = 19601, .Data3 = 19664, .Data4 = .{ 181, 65, 21, 164, 5, 57, 95, 197 } };
 pub const IID_ID3D12Device13: GUID = .{ .Data1 = 351195132, .Data2 = 19960, .Data3 = 16631, .Data4 = .{ 161, 24, 92, 129, 111, 69, 105, 94 } };
 pub const IID_ID3D12Device14: GUID = .{ .Data1 = 1601067309, .Data2 = 55445, .Data3 = 17602, .Data4 = .{ 142, 74, 136, 173, 73, 38, 211, 35 } };
-pub const IID_ID3D12Device15: GUID = .{ .Data1 = 1993340783, .Data2 = 7835, .Data3 = 17488, .Data4 = .{ 140, 220, 52, 241, 175, 120, 142, 91 } };
 pub const IID_ID3D12Device2: GUID = .{ .Data1 = 817538078, .Data2 = 45403, .Data3 = 18268, .Data4 = .{ 160, 187, 26, 245, 197, 182, 67, 40 } };
 pub const IID_ID3D12Device3: GUID = .{ .Data1 = 2178604053, .Data2 = 11181, .Data3 = 17298, .Data4 = .{ 147, 197, 16, 19, 69, 196, 170, 152 } };
 pub const IID_ID3D12Device4: GUID = .{ .Data1 = 3898990359, .Data2 = 43502, .Data3 = 18169, .Data4 = .{ 164, 99, 48, 152, 49, 90, 162, 229 } };
@@ -678006,9 +676761,7 @@ pub const IID_ID3D12Resource: GUID = .{ .Data1 = 1768178366, .Data2 = 42798, .Da
 pub const IID_ID3D12Resource1: GUID = .{ .Data1 = 2640192122, .Data2 = 17456, .Data3 = 16737, .Data4 = .{ 136, 179, 62, 202, 107, 177, 110, 25 } };
 pub const IID_ID3D12Resource2: GUID = .{ .Data1 = 3191270459, .Data2 = 60037, .Data3 = 19179, .Data4 = .{ 164, 90, 233, 215, 100, 4, 164, 149 } };
 pub const IID_ID3D12RootSignature: GUID = .{ .Data1 = 3309988710, .Data2 = 29407, .Data3 = 20200, .Data4 = .{ 139, 229, 169, 70, 161, 66, 146, 20 } };
-pub const IID_ID3D12RootSignature1: GUID = .{ .Data1 = 3281042813, .Data2 = 37186, .Data3 = 19093, .Data4 = .{ 176, 114, 109, 52, 57, 173, 229, 196 } };
 pub const IID_ID3D12RootSignatureDeserializer: GUID = .{ .Data1 = 883647611, .Data2 = 15560, .Data3 = 18092, .Data4 = .{ 132, 27, 192, 150, 86, 69, 192, 70 } };
-pub const IID_ID3D12RuntimeValidationControl: GUID = .{ .Data1 = 3339110417, .Data2 = 13923, .Data3 = 19441, .Data4 = .{ 145, 185, 30, 138, 124, 17, 74, 185 } };
 pub const IID_ID3D12SDKConfiguration: GUID = .{ .Data1 = 3924513556, .Data2 = 13226, .Data3 = 17074, .Data4 = .{ 167, 24, 215, 127, 88, 177, 241, 199 } };
 pub const IID_ID3D12SDKConfiguration1: GUID = .{ .Data1 = 2326762243, .Data2 = 44325, .Data3 = 18617, .Data4 = .{ 154, 87, 217, 195, 126, 0, 157, 159 } };
 pub const IID_ID3D12ShaderCacheSession: GUID = .{ .Data1 = 685918557, .Data2 = 3940, .Data3 = 19172, .Data4 = .{ 166, 236, 18, 146, 85, 220, 73, 168 } };
@@ -678018,8 +676771,6 @@ pub const IID_ID3D12ShaderReflectionType: GUID = .{ .Data1 = 3910386513, .Data2 
 pub const IID_ID3D12ShaderReflectionVariable: GUID = .{ .Data1 = 2201462950, .Data2 = 41494, .Data3 = 17482, .Data4 = .{ 178, 244, 49, 71, 51, 167, 58, 234 } };
 pub const IID_ID3D12SharingContract: GUID = .{ .Data1 = 182418770, .Data2 = 37532, .Data3 = 20065, .Data4 = .{ 173, 219, 255, 237, 48, 222, 102, 239 } };
 pub const IID_ID3D12StateObject: GUID = .{ .Data1 = 1191274819, .Data2 = 64680, .Data3 = 17812, .Data4 = .{ 147, 234, 175, 37, 139, 85, 52, 109 } };
-pub const IID_ID3D12StateObjectDatabase: GUID = .{ .Data1 = 3311427767, .Data2 = 46588, .Data3 = 16693, .Data4 = .{ 152, 224, 161, 233, 153, 126, 172, 224 } };
-pub const IID_ID3D12StateObjectDatabaseFactory: GUID = .{ .Data1 = 4121978608, .Data2 = 25738, .Data3 = 17937, .Data4 = .{ 189, 65, 39, 253, 9, 72, 185, 235 } };
 pub const IID_ID3D12StateObjectProperties: GUID = .{ .Data1 = 3730810919, .Data2 = 39929, .Data3 = 20262, .Data4 = .{ 137, 255, 215, 245, 111, 222, 56, 96 } };
 pub const IID_ID3D12StateObjectProperties1: GUID = .{ .Data1 = 1175235271, .Data2 = 7460, .Data3 = 17514, .Data4 = .{ 161, 132, 202, 103, 219, 73, 65, 56 } };
 pub const IID_ID3D12StateObjectProperties2: GUID = .{ .Data1 = 3588761879, .Data2 = 61681, .Data3 = 17615, .Data4 = .{ 174, 94, 206, 34, 45, 208, 184, 132 } };
@@ -678063,12 +676814,6 @@ pub const IID_ID3D12WorkGraphProperties: GUID = .{ .Data1 = 106614641, .Data2 = 
 pub const IID_ID3DBlob: GUID = .{ .Data1 = 2342910728, .Data2 = 20885, .Data3 = 16610, .Data4 = .{ 172, 88, 13, 152, 156, 58, 1, 2 } };
 pub const IID_ID3DDestructionNotifier: GUID = .{ .Data1 = 2691609498, .Data2 = 20698, .Data3 = 16987, .Data4 = .{ 140, 49, 78, 236, 214, 194, 112, 243 } };
 pub const IID_ID3DDeviceContextState: GUID = .{ .Data1 = 1545473418, .Data2 = 31779, .Data3 = 18681, .Data4 = .{ 140, 89, 169, 41, 88, 206, 255, 17 } };
-pub const IID_ID3DShaderCacheApplication: GUID = .{ .Data1 = 4234710754, .Data2 = 6965, .Data3 = 18707, .Data4 = .{ 147, 190, 28, 163, 250, 125, 243, 158 } };
-pub const IID_ID3DShaderCacheComponent: GUID = .{ .Data1 = 4006723328, .Data2 = 62919, .Data3 = 19703, .Data4 = .{ 136, 92, 208, 249, 192, 203, 72, 40 } };
-pub const IID_ID3DShaderCacheExplorer: GUID = .{ .Data1 = 2420319010, .Data2 = 13045, .Data3 = 18559, .Data4 = .{ 146, 100, 233, 57, 15, 165, 139, 42 } };
-pub const IID_ID3DShaderCacheInstaller: GUID = .{ .Data1 = 3152219617, .Data2 = 25368, .Data3 = 17702, .Data4 = .{ 174, 23, 119, 102, 147, 25, 27, 180 } };
-pub const IID_ID3DShaderCacheInstallerClient: GUID = .{ .Data1 = 2708400432, .Data2 = 55798, .Data3 = 16930, .Data4 = .{ 165, 20, 36, 68, 115, 229, 210, 102 } };
-pub const IID_ID3DShaderCacheInstallerFactory: GUID = .{ .Data1 = 162717668, .Data2 = 33807, .Data3 = 16410, .Data4 = .{ 128, 76, 13, 216, 170, 220, 158, 159 } };
 pub const IID_ID3DUserDefinedAnnotation: GUID = .{ .Data1 = 3000675723, .Data2 = 980, .Data3 = 19903, .Data4 = .{ 149, 235, 50, 171, 75, 99, 208, 171 } };
 pub const IID_ID3DX11FFT: GUID = .{ .Data1 = 3019352376, .Data2 = 19603, .Data3 = 17168, .Data4 = .{ 166, 117, 179, 13, 109, 229, 5, 83 } };
 pub const IID_ID3DX11Scan: GUID = .{ .Data1 = 1351202447, .Data2 = 59165, .Data3 = 19768, .Data4 = .{ 190, 142, 243, 99, 185, 90, 148, 5 } };
