@@ -8,16 +8,15 @@ class AttributeArguments(object[] fixedArguments, Dictionary<string, object> nam
 }
 
 class Attributes : Dictionary<string, AttributeArguments> {
-    static readonly AttributeDecoder decoder = new();
+    static readonly AttributeDecoder s_decoder = new();
 
-    public Attributes(MetadataReader reader, dynamic target) {
-        var attributes = ((CustomAttributeHandleCollection)target.GetCustomAttributes()).Select(reader.GetCustomAttribute);
-        foreach (var attribute in attributes) {
+    public Attributes(MetadataReader reader, CustomAttributeHandleCollection attributes) {
+        foreach (var attribute in attributes.Select(reader.GetCustomAttribute)) {
             var member = reader.GetMemberReference((MemberReferenceHandle)attribute.Constructor);
             var parent = reader.GetTypeReference((TypeReferenceHandle)member.Parent);
-            var name = reader.GetString(parent.Name)[..^"Attribute".Length];
+            var name = reader.GetString(parent.Name);
 
-            var value = attribute.DecodeValue(decoder);
+            var value = attribute.DecodeValue(s_decoder);
             var fixedArguments = value.FixedArguments.Select(arg => arg.Value!).ToArray();
             var namedArguments = value.NamedArguments.ToDictionary(arg => arg.Name!, arg => arg.Value!);
 
