@@ -157,7 +157,7 @@ class Generator {
                             }
                         }
                         if (field.Type.Name != "String") {
-                            value = $": {field.Type.ZigType(interfaceNames)} = {value}";
+                            value = $": {ResolveType(field.Type).ZigType(interfaceNames)} = {value}";
                         }
                         constants.Add(field.Name, value);
                     }
@@ -416,7 +416,7 @@ class Generator {
             if (info.NestedTypes.TryGetValue(type.Name, out var nested)) {
                 result += GenerateType(nested, names, interfaceNames, indent);
             } else {
-                result += type.ZigType(interfaceNames, names);
+                result += type.ZigType(interfaceNames, names, field.Attributes.ContainsKey("ConstAttribute"));
             }
             result += $"{align},";
         }
@@ -496,17 +496,13 @@ class Generator {
 
     GeneratorType ResolveType(GeneratorType type, bool typedef = false) {
         if (type.Namespace != null && _namespaces.ContainsKey(type.Namespace)) {
-            var info = _namespaces[type.Namespace][type.Name][0];
-            if (info.BaseType == "Enum") {
-                var resolved = new GeneratorType(info.Fields[0].Type.Namespace, info.Fields[0].Type.Name);
-                resolved.Pointers = type.Pointers;
-                resolved.ArrayShape = type.ArrayShape;
-                return resolved;
-            }
-            if (typedef) {
-                if (info.Attributes.ContainsKey("NativeTypedefAttribute") || info.Attributes.ContainsKey("MetadataTypedefAttribute")) {
-                    return info.Fields[0].Type;
-                }
+            var typeInfo = _namespaces[type.Namespace][type.Name][0];
+            if (typeInfo.BaseType == "Enum" || type.Name == "PSTR" || type.Name == "PWSTR" || (typedef && (typeInfo.Attributes.ContainsKey("NativeTypedefAttribute") || typeInfo.Attributes.ContainsKey("MetadataTypedefAttribute")))) {
+                var fieldInfo = typeInfo.Fields[0].Type;
+                var result = new GeneratorType(fieldInfo.Namespace, fieldInfo.Name);
+                result.ArrayShape = type.ArrayShape;
+                result.Pointers = type.Pointers + fieldInfo.Pointers;
+                return result;
             }
         }
         return type;
