@@ -257,7 +257,9 @@ class Generator {
                         }
                         default: {
                             if (list[0].Attributes.ContainsKey("NativeTypedefAttribute") || list[0].Attributes.ContainsKey("MetadataTypedefAttribute")) {
-                                typedefs[name] = ZigType(list[0].Fields[0].Type);
+                                if (name != "PSTR" && name != "PWSTR") {
+                                    typedefs[name] = ZigType(list[0].Fields[0].Type);
+                                }
                                 break;
                             }
 

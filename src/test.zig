@@ -333,7 +333,6 @@ test "test" {
     _ = w.PSC_NOTIFICATION_REGISTRATION;
     _ = w.PSECURITY_DESCRIPTOR;
     _ = w.PSID;
-    _ = w.PSTR;
     _ = w.PTP_CALLBACK_INSTANCE;
     _ = w.PTP_CLEANUP_GROUP;
     _ = w.PTP_IO;
@@ -341,7 +340,6 @@ test "test" {
     _ = w.PTP_TIMER;
     _ = w.PTP_WAIT;
     _ = w.PTP_WORK;
-    _ = w.PWSTR;
     _ = w.REGHANDLE;
     _ = w.Region;
     _ = w.RELOGSTREAM_HANDLE;
