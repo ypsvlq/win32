@@ -1,81 +1,63 @@
 using System.Reflection;
-using System.Reflection.Metadata;
-using System.Reflection.PortableExecutable;
 using System.Runtime.InteropServices;
 
 namespace ZigWin32;
 
 class Generator {
-    static readonly GeneratorTypeDecoder s_typeDecoder = new();
+    Metadata _metadata;
+    Dictionary<string, int> _names = [];
+    HashSet<string> _interfaceNames = [];
 
-    Dictionary<string, Dictionary<string, List<TypeInfo>>> _namespaces = [];
+    public Generator(Metadata metadata) {
+        _metadata = metadata;
 
-    public void Add(string path) {
-        var file = File.OpenRead(path);
-        var pe = new PEReader(file);
-        var reader = pe.GetMetadataReader();
-
-        foreach (var type in reader.TypeDefinitions.Select(reader.GetTypeDefinition)) {
-            if (!type.Namespace.IsNil) {
-                var ns = reader.GetString(type.Namespace);
-                var name = reader.GetString(type.Name);
-                _namespaces.TryAdd(ns, []);
-                _namespaces[ns].TryAdd(name, []);
-                var info = new TypeInfo(reader, type);
-                _namespaces[ns][name].Add(info);
-            }
-        }
-    }
-
-    public void Generate(StreamWriter src, StreamWriter test) {
-        Dictionary<string, int> names = [];
-        HashSet<string> interfaceNames = [];
-
-        foreach (var (ns, nsTypes) in _namespaces) {
+        foreach (var (ns, nsTypes) in metadata.Namespaces) {
             foreach (var (name, list) in nsTypes) {
                 foreach (var type in list) {
                     if (name == "Apis") {
                         foreach (var method in type.Methods) {
-                            names.TryAdd(method.Name, 0);
-                            names[method.Name]++;
+                            _names.TryAdd(method.Name, 0);
+                            _names[method.Name]++;
                         }
                         foreach (var field in type.Fields) {
-                            names.TryAdd(field.Name, 0);
-                            names[field.Name]++;
+                            _names.TryAdd(field.Name, 0);
+                            _names[field.Name]++;
                         }
                     }
                     if (type.BaseType == null) {
-                        interfaceNames.Add(name);
+                        _interfaceNames.Add(name);
                     }
                     if (type.BaseType == "Enum") {
                         foreach (var field in type.Fields.Skip(1)) {
-                            names.TryAdd(field.Name, 0);
-                            names[field.Name]++;
+                            _names.TryAdd(field.Name, 0);
+                            _names[field.Name]++;
                         }
                     } else {
                         if (!type.Attributes.ContainsKey("SupportedArchitectureAttribute")) {
-                            names.TryAdd(name, 0);
-                            names[name]++;
+                            _names.TryAdd(name, 0);
+                            _names[name]++;
                         }
                     }
                 }
             }
         }
+    }
 
+    public void Generate(StreamWriter src, StreamWriter test) {
         SortedDictionary<string, string> typedefs = [];
         SortedDictionary<string, string> types = [];
         SortedDictionary<string, string> interfaces = [];
         SortedDictionary<string, string> functions = [];
         SortedDictionary<string, string> constants = [];
 
-        foreach (var (ns, nsTypes) in _namespaces) {
+        foreach (var (ns, nsTypes) in _metadata.Namespaces) {
             foreach (var (name, list) in nsTypes) {
                 if (name == "Apis") {
                     var info = list.Single();
                     foreach (var method in info.Methods) {
                         if (method.Module == "FORCEINLINE") {
                             functions.Add(method.Name, $$"""
-                                fn {{method.Name}}({{GenerateMethodSignature(method, 0, interfaceNames)}} {
+                                fn {{method.Name}}({{GenerateMethodSignature(method, 0)}} {
                                     return {{FormatConstant((string)method.Attributes["ConstantAttribute"].FixedArguments[0], method.Signature.ReturnType)}};
                                 }
                                 """);
@@ -92,7 +74,7 @@ class Generator {
                                 continue;
                             }
                             var callingConvention = (method.ImportAttributes.HasFlag(MethodImportAttributes.CallingConventionCDecl) ? CallingConvention.Cdecl : CallingConvention.Winapi);
-                            var signature = GenerateMethodSignature(method, callingConvention, interfaceNames);
+                            var signature = GenerateMethodSignature(method, callingConvention);
                             if (method.Attributes.TryGetValue("SupportedArchitectureAttribute", out var attribute)) {
                                 var architecture = (Architecture)attribute.FixedArguments[0];
                                 functions.TryAdd(method.Name, $"const {method.Name} = switch (arch) {{\n");
@@ -157,7 +139,7 @@ class Generator {
                             }
                         }
                         if (field.Type.Name != "String") {
-                            value = $": {ResolveType(field.Type).ZigType(interfaceNames)} = {value}";
+                            value = $": {ZigType(ResolveType(field.Type))} = {value}";
                         }
                         constants.Add(field.Name, value);
                     }
@@ -178,17 +160,17 @@ class Generator {
                             }
 
                             var info = list.Single();
-                            var self = (names[name] > 1 ? $"{ns.Substring(ns.LastIndexOf('.') + 1)}_{name}" : name);
+                            var self = (_names[name] > 1 ? $"{ns.Substring(ns.LastIndexOf('.') + 1)}_{name}" : name);
                             if (info.Attributes.TryGetValue("GuidAttribute", out var attribute)) {
                                 constants.Add($"IID_{self}", $": GUID = {ZigGuid(attribute.FixedArguments)}");
                             }
 
                             var value = "";
 
-                            Stack<TypeInfo> parents = [];
+                            Stack<Metadata.TypeInfo> parents = [];
                             var parent = info.Parent;
                             while (parent != null) {
-                                var type = _namespaces[parent.Item1][parent.Item2].Single();
+                                var type = _metadata.Namespaces[parent.Item1][parent.Item2].Single();
                                 parents.Push(type);
                                 parent = type.Parent;
                             }
@@ -209,7 +191,7 @@ class Generator {
                                     overloads[method.Name]++;
                                 }
                                 methodName = ZigName(methodName);
-                                value += $"        {methodName}: *const fn (self: *{self}{GenerateMethodSignature(method, CallingConvention.ThisCall, interfaceNames, ", ", names)},\n";
+                                value += $"        {methodName}: *const fn (self: *{self}{GenerateMethodSignature(method, CallingConvention.ThisCall, ", ")},\n";
                                 methodNames.Add(methodName);
                             }
                             value += "    };";
@@ -224,11 +206,11 @@ class Generator {
                                 }
                                 methodName = ZigName(methodName);
 
-                                value += $"\n    pub fn {methodName}(self: *{self}{GenerateMethodSignature(method, 0, interfaceNames, ", ", names, methodNames)} {{\n        ";
+                                value += $"\n    pub fn {methodName}(self: *{self}{GenerateMethodSignature(method, 0, ", ", methodNames)} {{\n        ";
                                 var returnType = ResolveType(method.Signature.ReturnType, true);
-                                var primitive = returnType.IsPrimitive(interfaceNames);
+                                var primitive = TypeIsPrimitive(returnType);
                                 if (!primitive) {
-                                    value += $"var result: {returnType.ZigType(interfaceNames)} = undefined;\n        ";
+                                    value += $"var result: {ZigType(returnType)} = undefined;\n        ";
                                 } else {
                                     value += "return ";
                                 }
@@ -238,7 +220,7 @@ class Generator {
                                 }
                                 foreach (var parameter in method.Parameters.Where(parameter => parameter.Name.Length > 0)) {
                                     value += ", ";
-                                    if (names.ContainsKey(parameter.Name) || methodNames.Contains(parameter.Name)) {
+                                    if (_names.ContainsKey(parameter.Name) || methodNames.Contains(parameter.Name)) {
                                         value += $"{parameter.Name}_";
                                     } else {
                                         value += ZigName(parameter.Name, true);
@@ -260,14 +242,14 @@ class Generator {
                                     var architecture = (Architecture)info.Attributes["SupportedArchitectureAttribute"].FixedArguments[0];
                                     foreach (var field in info.Fields.Skip(1)) {
                                         constants.TryAdd(field.Name, $" = switch (arch) {{\n");
-                                        constants[field.Name] += $"    {ArchitectureCase(architecture)} => @as({info.Fields[0].Type.ZigType(interfaceNames)}, {field.DefaultValue}),\n";
+                                        constants[field.Name] += $"    {ArchitectureCase(architecture)} => @as({ZigType(info.Fields[0].Type)}, {field.DefaultValue}),\n";
                                     }
                                 }
                             } else {
                                 foreach (var info in list) {
-                                    var rename = (name != "VIRTUAL_KEY" && info.Fields.Skip(1).Any(field => names[field.Name] > 1));
+                                    var rename = (name != "VIRTUAL_KEY" && info.Fields.Skip(1).Any(field => _names[field.Name] > 1));
                                     foreach (var field in info.Fields.Skip(1)) {
-                                        constants.Add(rename ? $"{name}_{field.Name}" : field.Name, $": {info.Fields[0].Type.ZigType(interfaceNames)} = {field.DefaultValue}");
+                                        constants.Add(rename ? $"{name}_{field.Name}" : field.Name, $": {ZigType(info.Fields[0].Type)} = {field.DefaultValue}");
                                     }
                                 }
                             }
@@ -275,7 +257,7 @@ class Generator {
                         }
                         default: {
                             if (list[0].Attributes.ContainsKey("NativeTypedefAttribute") || list[0].Attributes.ContainsKey("MetadataTypedefAttribute")) {
-                                typedefs[name] = list[0].Fields[0].Type.ZigType(interfaceNames);
+                                typedefs[name] = ZigType(list[0].Fields[0].Type);
                                 break;
                             }
 
@@ -292,18 +274,18 @@ class Generator {
                                 foreach (var info in list) {
                                     var architecture = (Architecture)info.Attributes["SupportedArchitectureAttribute"].FixedArguments[0];
                                     value += $"    {ArchitectureCase(architecture)} => ";
-                                    value += GenerateType(info, names, interfaceNames, 1);
+                                    value += GenerateType(info, 1);
                                     value += ",\n";
                                 }
                                 value += $$"""
-                                    else => extern struct {},
-                                }
-                                """;
+                                        else => extern struct {},
+                                    }
+                                    """;
                                 types.Add(name, value);
                             } else {
                                 var info = list.Single();
-                                value += GenerateType(info, names, interfaceNames);
-                                types.Add(names[name] > 1 ? $"{ns.Substring(ns.LastIndexOf('.') + 1)}_{name}" : name, value);
+                                value += GenerateType(info);
+                                types.Add(_names[name] > 1 ? $"{ns.Substring(ns.LastIndexOf('.') + 1)}_{name}" : name, value);
                             }
                             break;
                         }
@@ -398,10 +380,10 @@ class Generator {
         test.WriteLine("}");
     }
 
-    string GenerateType(TypeInfo info, Dictionary<string, int> names, HashSet<string> interfaceNames, int indent = 0) {
+    string GenerateType(Metadata.TypeInfo info, int indent = 0) {
         if (info.Attributes.TryGetValue("UnmanagedFunctionPointerAttribute", out var attribute)) {
             var method = info.Methods.Skip(1).Single();
-            return $"?*const fn ({GenerateMethodSignature(method, (CallingConvention)attribute.FixedArguments[0], interfaceNames)}";
+            return $"?*const fn ({GenerateMethodSignature(method, (CallingConvention)attribute.FixedArguments[0])}";
         }
 
         var keyword = info.TypeAttributes.HasFlag(TypeAttributes.ExplicitLayout) ? "union" : "struct";
@@ -414,9 +396,9 @@ class Generator {
             var type = ResolveType(field.Type);
             result += $"\n{Indent(indent)}{ZigName(field.Name)}: ";
             if (info.NestedTypes.TryGetValue(type.Name, out var nested)) {
-                result += GenerateType(nested, names, interfaceNames, indent);
+                result += GenerateType(nested, indent);
             } else {
-                result += type.ZigType(interfaceNames, names, field.Attributes.ContainsKey("ConstAttribute"));
+                result += ZigType(type, field.Attributes.ContainsKey("ConstAttribute"));
             }
             result += $"{align},";
         }
@@ -430,15 +412,15 @@ class Generator {
         return result;
     }
 
-    string GenerateMethodSignature(MethodInfo method, CallingConvention callingConvention, HashSet<string> interfaceNames, string prefix = "", Dictionary<string, int>? names = null, HashSet<string>? methodNames = null) {
+    string GenerateMethodSignature(Metadata.MethodInfo method, CallingConvention callingConvention, string prefix = "", HashSet<string>? methodNames = null) {
         var result = "";
 
         var resultPointer = false;
         if (callingConvention == CallingConvention.ThisCall) {
             var returnType = ResolveType(method.Signature.ReturnType, true);
-            resultPointer = !returnType.IsPrimitive(interfaceNames);
+            resultPointer = !TypeIsPrimitive(returnType);
             if (resultPointer) {
-                result += $", result: *{returnType.ZigType(interfaceNames)}";
+                result += $", result: *{ZigType(returnType)}";
             }
         }
 
@@ -447,14 +429,14 @@ class Generator {
         foreach (var (parameter, type) in parameters.Zip(method.Signature.ParameterTypes)) {
             result += prefix;
             if (hasNames) {
-                if ((names != null && names.ContainsKey(parameter.Name)) || (methodNames != null && methodNames.Contains(parameter.Name))) {
+                if (methodNames != null && (_names.ContainsKey(parameter.Name) || methodNames.Contains(parameter.Name))) {
                     result += $"{parameter.Name}_";
                 } else {
                     result += ZigName(parameter.Name, (methodNames != null));
                 }
                 result += ": ";
             }
-            result += ResolveType(type).ZigType(interfaceNames, names, parameter.Attributes.ContainsKey("ConstAttribute"));
+            result += ZigType(ResolveType(type), parameter.Attributes.ContainsKey("ConstAttribute"));
             prefix = ", ";
         }
         result += ") ";
@@ -472,13 +454,13 @@ class Generator {
         } else if (resultPointer) {
             result += "void";
         } else {
-            result += ResolveType(method.Signature.ReturnType).ZigType(interfaceNames);
+            result += ZigType(ResolveType(method.Signature.ReturnType));
         }
 
         return result;
     }
 
-    string FormatConstant(string value, GeneratorType type) {
+    string FormatConstant(string value, MetadataType type) {
         type = ResolveType(type, true);
         if (type.Pointers > 0 || type.Name == "UIntPtr") {
             if (value[0] == '-') {
@@ -494,18 +476,71 @@ class Generator {
         return value;
     }
 
-    GeneratorType ResolveType(GeneratorType type, bool typedef = false) {
-        if (type.Namespace != null && _namespaces.ContainsKey(type.Namespace)) {
-            var typeInfo = _namespaces[type.Namespace][type.Name][0];
-            if (typeInfo.BaseType == "Enum" || type.Name == "PSTR" || type.Name == "PWSTR" || (typedef && (typeInfo.Attributes.ContainsKey("NativeTypedefAttribute") || typeInfo.Attributes.ContainsKey("MetadataTypedefAttribute")))) {
-                var fieldInfo = typeInfo.Fields[0].Type;
-                var result = new GeneratorType(fieldInfo.Namespace, fieldInfo.Name);
+    MetadataType ResolveType(MetadataType type, bool typedef = false) {
+        if (type.Namespace != null && _metadata.Namespaces.ContainsKey(type.Namespace)) {
+            var info = _metadata.Namespaces[type.Namespace][type.Name][0];
+            if (info.BaseType == "Enum" || type.Name == "PSTR" || type.Name == "PWSTR" || (typedef && (info.Attributes.ContainsKey("NativeTypedefAttribute") || info.Attributes.ContainsKey("MetadataTypedefAttribute")))) {
+                var fieldInfo = info.Fields[0].Type;
+                var result = new MetadataType(fieldInfo.Namespace, fieldInfo.Name);
                 result.ArrayShape = type.ArrayShape;
                 result.Pointers = type.Pointers + fieldInfo.Pointers;
                 return result;
             }
         }
         return type;
+    }
+
+    bool TypeIsPrimitive(MetadataType type) {
+        return type.Pointers > 0 || _interfaceNames.Contains(type.Name) || type.Name switch {
+            "Void" or "Boolean" or "Char" or "SByte" or "Byte" or "Int16" or "UInt16" or "Int32" or "UInt32" or "Int64" or "UInt64" or "Single" or "Double" or "IntPtr" or "UIntPtr" => true,
+            _ => false,
+        };
+    }
+
+    string ZigType(MetadataType type, bool constant = false) {
+        var result = "";
+        var pointers = type.Pointers;
+        if (_interfaceNames.Contains(type.Name)) {
+            pointers++;
+        }
+        if (type.ArrayShape.Rank > 0) {
+            result += $"[{type.ArrayShape.Sizes[0]}]";
+        }
+        for (int i = 1; i <= pointers; i++) {
+            result += (type.Name == "Void" && i == pointers ? "?*" : "[*c]");
+        }
+        if (type.Namespace != null && _names.TryGetValue(type.Name, out var count)) {
+            if (count > 1) {
+                result += $"{type.Namespace.Substring(type.Namespace.LastIndexOf('.') + 1)}_";
+            }
+        }
+        if (constant && pointers > 0) {
+            result += "const ";
+        }
+        if (type.Name == "Void" && pointers > 0) {
+            result += "anyopaque";
+        } else {
+            result += type.Name switch {
+                "Void" => "void",
+                "Boolean" => "bool",
+                "Char" => "u16",
+                "SByte" => "i8",
+                "Byte" => "u8",
+                "Int16" => "i16",
+                "UInt16" => "u16",
+                "Int32" => "i32",
+                "UInt32" => "u32",
+                "Int64" => "i64",
+                "UInt64" => "u64",
+                "Single" => "f32",
+                "Double" => "f64",
+                "IntPtr" => "isize",
+                "UIntPtr" => "usize",
+                "Guid" => "GUID",
+                _ => type.Name,
+            };
+        }
+        return result;
     }
 
     static string ZigName(string name, bool body = false) {
@@ -538,89 +573,6 @@ class Generator {
 
     static string Indent(int indent) {
         return new(' ', indent * 4);
-    }
-
-    class TypeInfo {
-        public readonly FieldInfo[] Fields;
-        public readonly MethodInfo[] Methods;
-        public readonly Dictionary<string, TypeInfo> NestedTypes;
-        public readonly TypeLayout Layout;
-        public readonly TypeAttributes TypeAttributes;
-        public readonly Attributes Attributes;
-        public readonly string? BaseType;
-        public readonly Tuple<string, string>? Parent;
-
-        public TypeInfo(MetadataReader reader, TypeDefinition type) {
-            Fields = type.GetFields().Select(reader.GetFieldDefinition).Select(field => new FieldInfo(reader, field)).ToArray();
-            Methods = type.GetMethods().Select(reader.GetMethodDefinition).Select(method => new MethodInfo(reader, method)).ToArray();
-            NestedTypes = type.GetNestedTypes().Select(reader.GetTypeDefinition).Select(nested => (reader.GetString(nested.Name), new TypeInfo(reader, nested))).ToDictionary();
-            Layout = type.GetLayout();
-            TypeAttributes = type.Attributes;
-            Attributes = new(reader, type.GetCustomAttributes());
-
-            if (!type.BaseType.IsNil) {
-                BaseType = reader.GetString(reader.GetTypeReference((TypeReferenceHandle)type.BaseType).Name);
-            }
-
-            var implementation = type.GetInterfaceImplementations().SingleOrDefault();
-            if (!implementation.IsNil) {
-                var entity = reader.GetInterfaceImplementation(implementation).Interface;
-                var reference = reader.GetTypeReference((TypeReferenceHandle)entity);
-                Parent = new(reader.GetString(reference.Namespace), reader.GetString(reference.Name));
-            }
-        }
-    }
-
-    class FieldInfo {
-        public readonly string Name;
-        public readonly GeneratorType Type;
-        public readonly Attributes Attributes;
-        public readonly object? DefaultValue;
-
-        public FieldInfo(MetadataReader reader, FieldDefinition field) {
-            Name = reader.GetString(field.Name);
-            Type = field.DecodeSignature(s_typeDecoder, null);
-            Attributes = new Attributes(reader, field.GetCustomAttributes());
-
-            var defaultValue = field.GetDefaultValue();
-            if (!defaultValue.IsNil) {
-                var constant = reader.GetConstant(defaultValue);
-                var blobReader = reader.GetBlobReader(constant.Value);
-                DefaultValue = blobReader.ReadConstant(constant.TypeCode);
-            }
-        }
-    }
-
-    class MethodInfo {
-        public readonly string Name;
-        public readonly MethodSignature<GeneratorType> Signature;
-        public readonly ParameterInfo[] Parameters;
-        public readonly Attributes Attributes;
-        public readonly MethodImportAttributes ImportAttributes;
-        public readonly string? Module;
-
-        public MethodInfo(MetadataReader reader, MethodDefinition method) {
-            Name = reader.GetString(method.Name);
-            Signature = method.DecodeSignature(s_typeDecoder, null);
-            Parameters = method.GetParameters().Select(reader.GetParameter).Select(parameter => new ParameterInfo(reader, parameter)).ToArray();
-            Attributes = new Attributes(reader, method.GetCustomAttributes());
-
-            var import = method.GetImport();
-            if (!import.Module.IsNil) {
-                Module = reader.GetString(reader.GetModuleReference(import.Module).Name);
-            }
-            ImportAttributes = import.Attributes;
-        }
-    }
-
-    class ParameterInfo {
-        public readonly string Name;
-        public readonly Attributes Attributes;
-
-        public ParameterInfo(MetadataReader reader, Parameter parameter) {
-            Name = reader.GetString(parameter.Name);
-            Attributes = new Attributes(reader, parameter.GetCustomAttributes());
-        }
     }
 
     enum Architecture {

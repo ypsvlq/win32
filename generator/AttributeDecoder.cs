@@ -2,12 +2,7 @@ using System.Reflection.Metadata;
 
 namespace ZigWin32;
 
-enum AttributeType {
-    Other,
-    EnumInt32,
-}
-
-class AttributeDecoder : ICustomAttributeTypeProvider<AttributeType> {
+class AttributeDecoder : ICustomAttributeTypeProvider<AttributeDecoder.AttributeType> {
     public AttributeType GetPrimitiveType(PrimitiveTypeCode typeCode) => AttributeType.Other;
 
     public AttributeType GetTypeFromReference(MetadataReader reader, TypeReferenceHandle handle, byte rawTypeKind) {
@@ -28,4 +23,9 @@ class AttributeDecoder : ICustomAttributeTypeProvider<AttributeType> {
     public AttributeType GetSZArrayType(AttributeType elementType) => throw new NotImplementedException();
     public AttributeType GetTypeFromDefinition(MetadataReader reader, TypeDefinitionHandle handle, byte rawTypeKind) => throw new NotImplementedException();
     public AttributeType GetTypeFromSerializedName(string name) => throw new NotImplementedException();
+
+    public enum AttributeType {
+        Other,
+        EnumInt32,
+    }
 }

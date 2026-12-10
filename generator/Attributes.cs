@@ -2,12 +2,7 @@ using System.Reflection.Metadata;
 
 namespace ZigWin32;
 
-class AttributeArguments(object[] fixedArguments, Dictionary<string, object> namedArguments) {
-    public object[] FixedArguments = fixedArguments;
-    public Dictionary<string, object> NamedArguments = namedArguments;
-}
-
-class Attributes : Dictionary<string, AttributeArguments> {
+class Attributes : Dictionary<string, Attributes.Arguments> {
     static readonly AttributeDecoder s_decoder = new();
 
     public Attributes(MetadataReader reader, CustomAttributeHandleCollection attributes) {
@@ -20,7 +15,12 @@ class Attributes : Dictionary<string, AttributeArguments> {
             var fixedArguments = value.FixedArguments.Select(arg => arg.Value!).ToArray();
             var namedArguments = value.NamedArguments.ToDictionary(arg => arg.Name!, arg => arg.Value!);
 
-            TryAdd(name, new AttributeArguments(fixedArguments, namedArguments));
+            TryAdd(name, new(fixedArguments, namedArguments));
         }
+    }
+
+    public class Arguments(object[] fixedArguments, Dictionary<string, object> namedArguments) {
+        public object[] FixedArguments = fixedArguments;
+        public Dictionary<string, object> NamedArguments = namedArguments;
     }
 }
