@@ -265,7 +265,7 @@ class Generator {
                                 }
                             } else {
                                 foreach (var info in list) {
-                                    var rename = info.Fields.Skip(1).Any(field => names[field.Name] > 1);
+                                    var rename = (name != "VIRTUAL_KEY" && info.Fields.Skip(1).Any(field => names[field.Name] > 1));
                                     foreach (var field in info.Fields.Skip(1)) {
                                         constants.Add(rename ? $"{name}_{field.Name}" : field.Name, $": {info.Fields[0].Type.ZigType(interfaceNames)} = {field.DefaultValue}");
                                     }
