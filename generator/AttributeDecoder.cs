@@ -2,30 +2,23 @@ using System.Reflection.Metadata;
 
 namespace ZigWin32;
 
-class AttributeDecoder : ICustomAttributeTypeProvider<AttributeDecoder.AttributeType> {
-    public AttributeType GetPrimitiveType(PrimitiveTypeCode typeCode) => AttributeType.Other;
+class AttributeDecoder : ICustomAttributeTypeProvider<PrimitiveTypeCode> {
+    public PrimitiveTypeCode GetPrimitiveType(PrimitiveTypeCode typeCode) => typeCode;
 
-    public AttributeType GetTypeFromReference(MetadataReader reader, TypeReferenceHandle handle, byte rawTypeKind) {
+    public PrimitiveTypeCode GetTypeFromReference(MetadataReader reader, TypeReferenceHandle handle, byte rawTypeKind) {
         var type = reader.GetTypeReference(handle);
         var name = reader.GetString(type.Name);
         return name switch {
-            "CallingConvention" or "Architecture" or "AttributeTargets" => AttributeType.EnumInt32,
+            "CallingConvention" or "Architecture" or "AttributeTargets" => PrimitiveTypeCode.Int32,
         };
     }
 
-    public PrimitiveTypeCode GetUnderlyingEnumType(AttributeType type) => type switch {
-        AttributeType.EnumInt32 => PrimitiveTypeCode.Int32,
-    };
+    public PrimitiveTypeCode GetUnderlyingEnumType(PrimitiveTypeCode type) => type;
 
-    public bool IsSystemType(AttributeType type) => false;
+    public bool IsSystemType(PrimitiveTypeCode type) => false;
 
-    public AttributeType GetSystemType() => throw new NotImplementedException();
-    public AttributeType GetSZArrayType(AttributeType elementType) => throw new NotImplementedException();
-    public AttributeType GetTypeFromDefinition(MetadataReader reader, TypeDefinitionHandle handle, byte rawTypeKind) => throw new NotImplementedException();
-    public AttributeType GetTypeFromSerializedName(string name) => throw new NotImplementedException();
-
-    public enum AttributeType {
-        Other,
-        EnumInt32,
-    }
+    public PrimitiveTypeCode GetSystemType() => throw new NotImplementedException();
+    public PrimitiveTypeCode GetSZArrayType(PrimitiveTypeCode elementType) => throw new NotImplementedException();
+    public PrimitiveTypeCode GetTypeFromDefinition(MetadataReader reader, TypeDefinitionHandle handle, byte rawTypeKind) => throw new NotImplementedException();
+    public PrimitiveTypeCode GetTypeFromSerializedName(string name) => throw new NotImplementedException();
 }
